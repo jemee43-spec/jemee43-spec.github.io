@@ -1099,21 +1099,36 @@ renderStatic();renderServices();
 
 /* work videos: streamed mp4, loaded only on tap */
 (function(){
-  function bind(btnId,frameId,file,label){
+  function bind(btnId,frameId,prefix,count,label){
     var btn=document.getElementById(btnId);if(!btn)return;
     btn.addEventListener('click',function(){
       var frame=document.getElementById(frameId);
       var poster=frame.querySelector('img.poster');
-      var v=document.createElement('video');
-      v.src='assets/'+file;v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';
-      if(poster)v.poster=poster.getAttribute('src');
-      v.setAttribute('aria-label',label);
-      frame.innerHTML='';frame.appendChild(v);
-      var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+      var posterSrc=poster?poster.getAttribute('src'):'';
+      btn.disabled=true;
+      var labelEl=btn.querySelector('b');
+      var done=0,parts=new Array(count);
+      function progress(){done++;if(labelEl)labelEl.textContent='\u062c\u0627\u0631\u064d \u0627\u0644\u062a\u062d\u0645\u064a\u0644 '+Math.round(done/count*100)+'%';}
+      var jobs=[];
+      for(var i=0;i<count;i++){(function(i){
+        var n=('0'+(i+1)).slice(-2);
+        jobs.push(fetch('assets/'+prefix+'-'+n+'.txt').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){parts[i]=t.trim();progress();}));
+      })(i);}
+      Promise.all(jobs).then(function(){
+        var b64=parts.join(''),bin=atob(b64),bytes=new Uint8Array(bin.length);
+        for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+        var v=document.createElement('video');
+        v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+        v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+        if(posterSrc)v.poster=posterSrc;
+        v.setAttribute('aria-label',label);
+        frame.innerHTML='';frame.appendChild(v);
+        var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+      }).catch(function(){btn.disabled=false;if(labelEl)labelEl.textContent='\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u062d\u0645\u064a\u0644 \u2014 \u062d\u0627\u0648\u0644 \u0645\u062c\u062f\u062f\u0627\u064b';});
     });
   }
-  bind('playWork','videoframe','work-video.mp4','Jameel work video');
-  bind('playPhotos','videoframe2','photos-video.mp4','Jameel work photos video');
+  bind('playWork','videoframe','work-catwalk',14,'Jameel work video');
+  bind('playPhotos','videoframe2','photos-catwalk',13,'Jameel work photos video');
 })();
 </script>
 <script>
