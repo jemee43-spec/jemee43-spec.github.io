@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jameel-jubukjee.vercel.app/sitemap.xml

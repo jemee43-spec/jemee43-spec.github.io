@@ -77,8 +77,6 @@ nav{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.92);backdrop-filter:
 .langbtn{display:flex;border:1px solid var(--line2);border-radius:99px;overflow:hidden;flex:none}
 .langbtn button{padding:7px 16px;font-size:13px;font-weight:700;color:var(--mut);transition:.25s;min-height:36px}
 .langbtn button.on{background:var(--goldgrad);color:#050505}
-.navcta{padding:11px 22px;border-radius:2px;background:var(--goldgrad);color:#050505;font-weight:700;font-size:14px;flex:none;transition:.25s}
-.navcta:hover{filter:brightness(1.12)}
 
 /* cards — charcoal panels, thin gold hairline, sharp luxury corners */
 .card{background:linear-gradient(170deg,var(--panel2),var(--panel) 62%);
@@ -364,7 +362,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--dim);fon
   .svcgrid{grid-template-columns:1fr}.svclist{grid-template-columns:1fr 1fr}
 }
 @media(max-width:680px){
-  .wrap{padding:0 14px}.navin{padding:12px 14px;gap:10px}.navcta{display:none}.logo small{display:none}
   .hero{padding-top:26px}.bento{gap:12px}
   .toolkit,.stats,.profile,.timelineCard,.processCard,.expertiseCard{grid-column:span 12}
   .profile{padding:34px 24px}.protop{gap:20px;flex-direction:column;align-items:flex-start}
@@ -535,9 +532,44 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
 [dir="rtl"] .hirebar .hb-txt b{letter-spacing:0;font-family:inherit}
 @media(max-width:680px){.hirebar .hb-dot{display:none}}
 
+
+/* FAST-READ layer: nothing deleted; depth in expandable sections */
+.quick{margin:18px 0 6px;padding:26px 28px;border:1px solid rgba(212,175,55,.55);border-radius:22px;background:linear-gradient(135deg,#1c1608,#0b0a07 65%)}
+.quick h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,38px);line-height:1.25}
+.quick p{margin:0;color:#e8dfc8;font-size:17px;line-height:1.9;max-width:900px}
+.quick .qbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+details.deep{margin:18px 0;border:1px solid var(--line2);border-radius:18px;padding:6px 20px;background:rgba(255,255,255,.02)}
+details.deep>summary{cursor:pointer;padding:16px 4px;font-weight:800;font-size:18px;color:#f6e7b0;list-style:none}
+details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary:after{content:" +";color:var(--gold,#d4af37)}
+details.deep[open]>summary:after{content:" −"}
+/* marquees restored: moving strips give the profile motion */
+section{padding-top:44px!important;padding-bottom:10px!important}
+.bfgrid4 figure:nth-child(n+4){display:none}
+details.deep .bfgrid4 figure{display:block}
+
+/* pro/tech layer */
+.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:200;background:var(--goldgrad);color:#050505;padding:10px 18px;font-weight:700;border-radius:4px;transition:top .2s}
+.skip:focus{top:12px}
 </style>
+<link rel="canonical" href="https://jameel-jubukjee.vercel.app/">
+<meta name="robots" content="index,follow">
+<meta property="og:url" content="https://jameel-jubukjee.vercel.app/">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="جميل بروفايل | Jameel Profile">
+<meta name="twitter:title" content="Mohammed Jameel Jubukjee — Events & Exhibitions Project Manager">
+<meta name="twitter:description" content="16+ years delivering events and exhibitions in Riyadh & Jeddah: booths, branding, fabrication, procurement and on-site delivery.">
+<meta name="twitter:image" content="https://jameel-jubukjee.vercel.app/assets/img/og.jpg">
+<link rel="alternate" hreflang="ar" href="https://jameel-jubukjee.vercel.app/#ar">
+<link rel="alternate" hreflang="en" href="https://jameel-jubukjee.vercel.app/#en">
+<link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mohammed Jameel Jubukjee","alternateName":"جميل جبقجي","jobTitle":"Events & Exhibitions Project Manager","url":"https://jameel-jubukjee.vercel.app/","image":"https://jameel-jubukjee.vercel.app/assets/img/og.jpg","email":"mailto:jameel_89@hotmail.com","telephone":"+966544222846","address":{"@type":"PostalAddress","addressLocality":"Jeddah","addressCountry":"SA"},"sameAs":["https://www.linkedin.com/in/jameel-jubokjy","https://www.instagram.com/jameel.exhibitions"],"knowsAbout":["Exhibition booth fabrication","Event project management","Visual identity and advertising print","Procurement and site delivery","BoothForge AI"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#projects">تخطَّ إلى المشاريع / Skip to projects</a>
 <div class="bgfx"></div><div id="glow"></div><div id="progress"></div>
 
 <nav><div class="navin">
@@ -555,37 +587,11 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
     <button id="langAr" class="on" onclick="setLang('ar')">عربي</button>
     <button id="langEn" onclick="setLang('en')">EN</button>
   </div>
-  <a class="navcta" href="#contact" data-ar="ابدأ مشروعك" data-en="Start a project">ابدأ مشروعك</a>
 </div></nav>
 
 <main class="wrap" id="top">
-<div class="hirebar" role="note">
-  <span class="hb-dot"></span>
-  <span class="hb-txt"><b data-ar="متاح لوظيفة" data-en="Open to roles">متاح لوظيفة</b><span data-ar="مدير مشاريع فعاليات ومعارض · الرياض وجدة" data-en="Events &amp; Exhibitions Project Manager · Riyadh &amp; Jeddah">مدير مشاريع فعاليات ومعارض · الرياض وجدة</span></span>
-  <span class="hb-links"><a href="cv/Mohammed-Jameel-Jubukjee-CV-Arabic.pdf" download data-ar="السيرة عربي" data-en="CV Arabic">السيرة عربي</a><a href="cv/Mohammed-Jameel-Jubukjee-CV-English.pdf" download>CV English</a><a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a></span>
-</div>
-<!-- HERO BENTO -->
+
 <header class="hero"><div class="bento">
-
-  <div class="card toolkit tilt">
-    <div class="cardhead"><div class="kick">Scope</div><h3 data-ar="نطاق العمل" data-en="Scope of Work">نطاق العمل</h3></div>
-    <div class="tools" id="tools"></div>
-  </div>
-
-  <div class="stats">
-    <div class="card stat tilt"><div class="num"><span class="count" data-to="16">0</span><em>+</em></div>
-      <span class="lbl" data-ar="عاماً في الفعاليات والمعارض" data-en="Years in events &amp; exhibitions">عاماً في الفعاليات والمعارض</span></div>
-    <div class="card stat tilt"><div class="num"><span class="count" data-to="20">0</span><em>+</em></div>
-      <span class="lbl" data-ar="مشروعاً في آخر 3 سنوات" data-en="Projects in the last 3 years">مشروعاً في آخر 3 سنوات</span></div>
-    <div class="card stat tilt"><div class="num"><span class="count" data-to="200">0</span><em>+</em></div>
-      <span class="lbl" data-ar="مورّد في الرياض وجدة" data-en="Vendors across Riyadh &amp; Jeddah">مورّد في الرياض وجدة</span></div>
-  </div>
-
-  <div class="card timelineCard">
-    <div class="cardhead"><div class="kick">Experience</div><h3 data-ar="المسيرة المهنية" data-en="Career Timeline">المسيرة المهنية</h3></div>
-    <div class="tlview"><div class="tltrack" id="tltrack"></div></div>
-  </div>
-
   <div class="card profile">
     <div class="protop">
       <div class="portrait"><div class="frame"><img fetchpriority="high" decoding="async" src="assets/img/portrait.webp" width="720" height="720" alt="Mohammed Jameel Jubukjee"></div></div>
@@ -602,10 +608,6 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span data-ar="عربي · English" data-en="Arabic · English">عربي · English</span></span>
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span data-ar="منذ 2010" data-en="Since 2010">منذ 2010</span></span>
     </div>
-    <div class="btnrow">
-      <a class="btn primary magnetic" href="#contact" style="flex:1"><span data-ar="ناقش مشروعك" data-en="Discuss your project">ناقش مشروعك</span></a>
-      <a class="btn ghost magnetic" href="#services" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span data-ar="استكشف الخدمات" data-en="Explore services">استكشف الخدمات</span></a>
-    </div>
     <div class="cvrow">
       <a class="btn cv magnetic" href="cv/Mohammed-Jameel-Jubukjee-CV-Arabic.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ar="تحميل السيرة الذاتية عربي" data-en="Download CV — Arabic">تحميل السيرة الذاتية عربي</span><small>PDF</small></a>
       <a class="btn cv magnetic" href="cv/Mohammed-Jameel-Jubukjee-CV-English.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ar="English CV" data-en="Download CV — English">English CV</span><small>PDF</small></a>
@@ -615,8 +617,6 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
   <div class="card expertiseCard tilt">
     <div class="cardhead"><div class="kick">Expertise</div><h3 data-ar="مجالات الخبرة" data-en="Areas of Expertise">مجالات الخبرة</h3></div>
     <div class="expchips" id="expchips"></div>
-    <div class="expfoot"><div><b>2010</b> <span data-ar="منذ" data-en="since">منذ</span></div>
-      <a href="#experience" aria-label="Experience">↗</a></div>
   </div>
 
   <div class="card processCard">
@@ -634,9 +634,7 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
     <span class="kick">Services</span>
     <h2 data-ar="من التخطيط إلى جاهزية الافتتاح" data-en="From planning to opening readiness">من التخطيط إلى جاهزية الافتتاح</h2>
   </div><p data-ar="نطاق عمل متكامل يمتد من إدارة الفعالية إلى تنفيذها: تفعيلات، تصميم وتنفيذ مساحات العرض، تصنيع وإضاءة وشاشات، دعاية وهوية ومطبوعات، وعمليات ومشتريات ولوجستيات حتى التسليم في الموقع. اختر أي مجال لاستعراض نطاقه."
-        data-en="An integrated scope running from event management through to execution: activations, spatial design and execution, fabrication, lighting and screens, advertising, identity and print, and operations, procurement and logistics through to site delivery. Select an area to view its scope.">نطاق عمل متكامل يمتد من إدارة الفعالية إلى تنفيذها: تفعيلات، تصميم وتنفيذ مساحات العرض، تصنيع وإضاءة وشاشات، دعاية وهوية ومطبوعات، وعمليات ومشتريات ولوجستيات حتى التسليم في الموقع. اختر أي مجال لاستعراض نطاقه.</p></div>
-  <div class="svcMarquee reveal"><div class="mtrack" id="svcMq1"></div></div>
-  <div class="svcMarquee rev reveal"><div class="mtrack" id="svcMq2"></div></div>
+        data-en="An integrated scope running from event management through to execution: activations, spatial design and execution, fabrication, lighting and screens, advertising, identity and print, and operations, procurement and logistics through to site delivery. Select an area to view its scope.">نطاق عمل متكامل يمتد من إدارة الفعالية إلى تنفيذها: تفعيلات، تصميم وتنفيذ مساحات العرض، تصنيع وإضاءة وشاشات، دعاية وهوية ومطبوعات، وعمليات ومشتريات ولوجستيات حتى التسليم في الموقع. اختر أي مجال لاستعراض نطاقه.</p></div></div>
   <div class="svcgrid">
     <div class="svclist reveal" id="svclist"></div>
     <div class="card svcpanel reveal" id="svcpanel"></div>
@@ -736,18 +734,6 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
 
   <h3 class="bfh reveal" data-ar="٢) مخرجات التنفيذ" data-en="2) Execution outputs">٢) مخرجات التنفيذ</h3>
   <p class="bfsub reveal" data-ar="بعد اختيار العميل أحد صور التصاميم الأولى، يُبنى التصميم ثلاثي الأبعاد من النموذج الهندسي المقفل نفسه، فيخرج بريف العميل بعرض البوث المختار من زوايا متعددة، وتُشتق من النموذج ذاته مخططات الورشة 2D وقائمة القص وجدول الكميات — مخرجات واحدة متسقة للاعتماد ثم التصنيع والتركيب." data-en="After the client chooses one of the first concept images, the 3D design is built from the same locked engineering model, so the client brief presents the chosen booth from multiple angles, and the 2D workshop drawings, cut list and bill of quantities are derived from that same model — one consistent set of outputs for approval, then fabrication and installation.">بعد اختيار العميل أحد صور التصاميم الأولى، يُبنى التصميم ثلاثي الأبعاد من النموذج الهندسي المقفل نفسه، فيخرج بريف العميل بعرض البوث المختار من زوايا متعددة، وتُشتق من النموذج ذاته مخططات الورشة 2D وقائمة القص وجدول الكميات — مخرجات واحدة متسقة للاعتماد ثم التصنيع والتركيب.</p>
-  <div class="bfouts">
-    <div class="card bfout reveal"><h3 data-ar="بريف العميل" data-en="Client brief">بريف العميل</h3><p data-ar="تصميم ثلاثي الأبعاد للبوث المختار فقط، يُعرض من زوايا متعددة في بريف لائق لاعتماد العميل قبل التنفيذ." data-en="A 3D design of only the chosen booth, shown from multiple angles in a presentable brief for client approval before execution.">تصميم ثلاثي الأبعاد للبوث المختار فقط، يُعرض من زوايا متعددة في بريف لائق لاعتماد العميل قبل التنفيذ.</p></div>
-    <div class="card bfout reveal"><h3 data-ar="مخططات الورشة 2D" data-en="2D workshop drawings">مخططات الورشة 2D</h3><p data-ar="مساقط وواجهات وقطاعات بأبعاد التصنيع والتركيب، وقائمة قصّ بكل قطعة ومقاسها." data-en="Plans, elevations and sections with fabrication and installation dimensions, plus a cut list with every part and its size.">مساقط وواجهات وقطاعات بأبعاد التصنيع والتركيب، وقائمة قصّ بكل قطعة ومقاسها.</p></div>
-    <div class="card bfout reveal"><h3 data-ar="جدول الكميات BOQ" data-en="Bill of quantities (BOQ)">جدول الكميات BOQ</h3><p data-ar="كميات الخشب والحديد والدهان والإضاءة والإكسسوارات بالوحدات — والتسعير اختياري عند الطلب." data-en="Quantities of wood, steel, paint, lighting and accessories by unit — pricing is optional on request.">كميات الخشب والحديد والدهان والإضاءة والإكسسوارات بالوحدات — والتسعير اختياري عند الطلب.</p></div>
-  </div>
-
-  <div class="bfproof reveal">
-    <div><b>12×7 m</b><span data-ar="بوث جزيرة في المثال التجريبي" data-en="Island booth in the test example">بوث جزيرة في المثال التجريبي</span></div>
-    <div><b>152.9 m²</b><span data-ar="ألواح MDF محسوبة في الكميات" data-en="MDF panels calculated in the BOQ">ألواح MDF محسوبة في الكميات</span></div>
-    <div><b>105</b><span data-ar="قطعة في قائمة القصّ" data-en="Parts in the cut list">قطعة في قائمة القصّ</span></div>
-    <div><b>37</b><span data-ar="صفحة مخططات ورشة A3" data-en="A3 workshop drawing pages">صفحة مخططات ورشة A3</span></div>
-  </div>
 
   <p class="bfstatus reveal" data-ar="الحالة بصراحة: BoothForge قيد التطوير والاختبار على أنواع البوثات المختلفة (زاوية، جزيرة، صفّي)، والهدف نسخة قابلة للتجربة قريباً. مخططات DXF الحالية مرجع للورشة، وملفات CNC والبوثات ذات الطابقين مراحل لاحقة في خطة التطوير."
      data-en="Honest status: BoothForge is in development and testing across booth types (corner, island, inline), aiming for a testable version soon. Current DXF drawings are a workshop reference; CNC files and two-storey booths are later phases in the development plan.">الحالة بصراحة: BoothForge قيد التطوير والاختبار على أنواع البوثات المختلفة (زاوية، جزيرة، صفّي)، والهدف نسخة قابلة للتجربة قريباً. مخططات DXF الحالية مرجع للورشة، وملفات CNC والبوثات ذات الطابقين مراحل لاحقة في خطة التطوير.</p>
@@ -764,6 +750,17 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
 </section>
 
 <!-- CONTACT -->
+
+<script>
+/* deep links: #services etc. open their expandable section; #en/#ar set language */
+(function(){function openHash(){var id=location.hash.slice(1);if(!id)return;
+ if(id==='en'||id==='ar'){var b=document.getElementById(id==='en'?'langEn':'langAr');if(b)b.click();return;}
+ var el=document.getElementById(id);if(!el)return;
+ el.querySelectorAll('details').forEach(function(d){d.open=true;});
+ var par=el.closest('details');if(par)par.open=true;
+ setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},60);}
+ window.addEventListener('hashchange',openHash);openHash();})();
+</script>
 <section id="contact" style="padding-top:6px">
   <div class="contactgrid">
     <div class="card presence reveal">
@@ -775,9 +772,6 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
         <a class="soc" href="https://www.youtube.com/@JameelExhibitions" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span>
           <span><b>YouTube</b><small class="en">@JameelExhibitions</small></span><span class="go">→</span></a>
-        <a class="soc" href="https://wa.me/966544222846" target="_blank" rel="noopener">
-          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8C10.5 15.5 7.5 12.5 6.7 8c-.2-1.5.3-2.5 1.8-3l1 2.5z" fill="currentColor" stroke="none"/></svg></span>
-          <span><b data-ar="واتساب" data-en="WhatsApp">واتساب</b><small class="en">+966 54 422 2846</small></span><span class="go">→</span></a>
         <a class="soc" href="https://www.linkedin.com/in/jameel-jubokjy" target="_blank" rel="noopener">
           <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.1M12 16v-5m0 2.2c0-1.4 1-2.2 2.2-2.2S16.5 11.8 16.5 13.2V16"/></svg></span>
           <span><b>LinkedIn</b><small class="en">Mohammed Jameel Jubukjee</small></span><span class="go">→</span></a>
@@ -792,11 +786,7 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
       <p data-ar="أرسل نوع المشروع والموعد والموقع وما تحتاجه — تصميم، تصنيع، إضاءة، مطبوعات أو إدارة عمليات متكاملة — وسأرد بتصوّر أولي وخطوات واضحة للتسعير والتنفيذ، بين الرياض وجدة."
          data-en="Send the project type, date, venue and what you need — design, fabrication, lighting, print or integrated operations management — and I'll reply with an initial concept and clear next steps for pricing and delivery, across Riyadh and Jeddah.">أرسل نوع المشروع والموعد والموقع وما تحتاجه — تصميم، تصنيع، إضاءة، مطبوعات أو إدارة عمليات متكاملة — وسأرد بتصوّر أولي وخطوات واضحة للتسعير والتنفيذ، بين الرياض وجدة.</p>
       <div class="ctabtns">
-        <a class="btn primary magnetic" href="mailto:jameel_89@hotmail.com?subject=Event%20%2F%20exhibition%20project%20enquiry"><span data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</span></a>
-        <button class="btn ghost magnetic" type="button" onclick="copyText('jameel_89@hotmail.com','email')"><span data-ar="انسخ البريد" data-en="Copy email">انسخ البريد</span></button>
-        <button class="btn ghost magnetic" type="button" onclick="downloadVCard()"><span data-ar="احفظ جهة الاتصال" data-en="Save contact card">احفظ جهة الاتصال</span></button>
-        <a class="btn cv magnetic" href="cv/Mohammed-Jameel-Jubukjee-CV-Arabic.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ar="تحميل السيرة الذاتية عربي" data-en="Download CV — Arabic">تحميل السيرة الذاتية عربي</span><small>PDF</small></a>
-        <a class="btn cv magnetic" href="cv/Mohammed-Jameel-Jubukjee-CV-English.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ar="English CV" data-en="Download CV — English">English CV</span><small>PDF</small></a>
+        <a class="btn primary magnetic" href="https://wa.me/966544222846" target="_blank" rel="noopener"><span data-ar="تواصل واتساب" data-en="WhatsApp me">تواصل واتساب</span></a>
       </div>
     </div>
   </div>
@@ -805,8 +795,6 @@ p,.lede,.sechead p,.svcpanel>p{font-weight:500}
 
 <footer><div class="wrap footin">
   <span><span data-ar="جميل بروفايل" data-en="Jameel Profile">جميل بروفايل</span> · <span data-ar="الرياض — جدة، المملكة العربية السعودية" data-en="Riyadh — Jeddah, Saudi Arabia">الرياض — جدة، المملكة العربية السعودية</span></span>
-  <span data-ar="فعاليات ومعارض · تصميم وتنفيذ مساحات عرض · تصنيع وإضاءة وشاشات · هوية ومطبوعات · عمليات ولوجستيات" data-en="Events & exhibitions · Spatial design & execution · Fabrication, lighting & screens · Identity & print · Operations & logistics">فعاليات ومعارض · تصميم وتنفيذ مساحات عرض · تصنيع وإضاءة وشاشات · هوية ومطبوعات · عمليات ولوجستيات</span>
-</div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 
@@ -837,12 +825,6 @@ var LEDE={
  ar:'<b>مدير مشاريع فعاليات ومعارض</b> منذ 2010. أدير المشروع من <b>التخطيط والتصميم والتصنيع إلى التركيب والجاهزية والتسليم</b>، مع خبرة في الإضاءة والشاشات والهوية البصرية والمطبوعات والعمليات والمشتريات واللوجستيات. وأطوّر أدوات ذكاء اصطناعي تدعم سرعة إعداد التصاميم ودقة جداول الكميات.',
  en:'<b>Events and exhibitions project manager</b> since 2010. I manage projects from <b>planning, design and fabrication through to installation, readiness and handover</b>, with expertise in lighting, screens, visual identity, print, operations, procurement and logistics. I also develop AI tools that support faster design development and more accurate bills of quantities.'
 };
-var TOOLS=[
- {ar:'فعاليات وتفعيلات',en:'Events & Activations'},{ar:'تصميم مساحات العرض',en:'Spatial Design'},
- {ar:'تصنيع وإنتاج',en:'Fabrication & Production'},{ar:'إضاءة وشاشات',en:'Lighting & Screens'},
- {ar:'دعاية وإعلان',en:'Advertising'},{ar:'طباعة وخدماتها',en:'Printing Services'},
- {ar:'عمليات ومشتريات',en:'Operations & Procurement'},{ar:'لوجستيات وتسليم',en:'Logistics & Delivery'}
-];
 var EXPERTISE=[
  {ar:'فعاليات وتفعيلات',en:'Events & activations'},{ar:'معارض ومؤتمرات',en:'Exhibitions & conferences'},
  {ar:'تصميم أجنحة ومساحات',en:'Booth & space design'},{ar:'تنفيذ مساحات العرض',en:'Display-space execution'},
@@ -851,23 +833,6 @@ var EXPERTISE=[
  {ar:'طباعة وخدمات طباعة',en:'Printing & print services'},{ar:'لافتات وهوية موقع',en:'Signage & venue identity'},
  {ar:'عمليات ومشتريات',en:'Operations & procurement'},{ar:'لوجستيات وتسليم موقعي',en:'Logistics & site delivery'},
  {ar:'أدوات ذكاء اصطناعي',en:'AI tools'}
-];
-var TL=[
- {yr:'2025 —',title:'HIVE · AWJ Media Group',role:{ar:'مدير مشاريع',en:'Project Manager'},
-  p:{ar:'قيادة مشاريع الفعاليات والمعارض من التصميم والتصنيع والإضاءة والطباعة حتى العمليات والتسليم في الموقع، مع المشتريات وضبط الجودة والتكلفة.',
-     en:'Leading event and exhibition projects across design, fabrication, lighting and print through to operations and site delivery, with procurement, quality and cost control.'}},
- {yr:{ar:'اليوم',en:'Today'},title:{ar:'إدارة متكاملة وأدوات ذكاء اصطناعي',en:'Integrated management & AI tools'},role:{ar:'تصميم · إنتاج · عمليات',en:'Design · production · operations'},
-  p:{ar:'إدارة المشروع من التخطيط إلى الجاهزية والتسليم، مع أدوات BoothForge AI وBOQ Generator لدعم إعداد خيارات التصميم وجداول الكميات والتسعير.',
-     en:'Project management from planning through to readiness and handover, with BoothForge AI and the BOQ Generator supporting design options, quantities and pricing.'}},
- {yr:{ar:'خبرة رئيسية',en:'Key experience'},title:{ar:'معرض الرياض الدولي للكتاب',en:'Riyadh International Book Fair'},role:{ar:'بيئة فعالية كبرى',en:'Major event environment'},
-  p:{ar:'عمل ضمن بيئة فعالية كبرى بمعايير تشغيلية عالية وجداول زمنية صارمة، وتنسيق بين جهات وفرق ومورّدين متعددين.',
-     en:'Work within a major event environment: high operational standards, strict schedules, and coordination across parties, teams and suppliers.'}},
- {yr:{ar:'خبرة رئيسية',en:'Key experience'},title:'Benchmark',role:{ar:'بيئة مشاريع كبرى',en:'Major project environment'},
-  p:{ar:'خبرة ضمن بيئات مشاريع وفعاليات كبرى في المملكة، بمعايير تشغيلية منضبطة في التخطيط والتنسيق والتسليم.',
-     en:'Experience within major project and event environments in the Kingdom, with disciplined standards in planning, coordination and delivery.'}},
- {yr:'2010',title:{ar:'بدء المسيرة المهنية',en:'Career begins'},role:{ar:'قاعات · ورش · مطابع · مواقع',en:'Halls · workshops · print · sites'},
-  p:{ar:'بدء العمل في قطاع الفعاليات والمعارض وبناء خبرة تنفيذية في التصميم والتنفيذ وإدارة فرق العمل والتسليم وفق الجدول.',
-     en:'Entering the events and exhibitions sector, building execution experience across design, delivery, crew management and schedule adherence.'}}
 ];
 var STEPS=[
  {title:{ar:'الموجز ودراسة الموقع',en:'Brief & Site Study'},desc:{ar:'تحديد الهدف والجمهور والمساحة والميزانية والموعد، ودراسة الموقع ومتطلباته التشغيلية قبل بدء التصميم.',en:'Defining objectives, audience, space, budget and dates, and studying the venue and its operational requirements before design begins.'}},
@@ -914,15 +879,6 @@ var SERVICES=[
           {ar:'شاشات LED وأنظمة عرض',en:'LED screens & display systems'},
           {ar:'صوتيات وتجهيزات مسرح',en:'Audio & stage equipment'},
           {ar:'برمجة واختبار وتشغيل',en:'Programming, testing & commissioning'}]},
- {ic:'layers',title:{ar:'الأجنحة ومساحات العرض',en:'Booths & Display Spaces'},
-  sub:{ar:'جناح خاص · منصات · استقبال · ضيافة',en:'Custom booths · stands · reception · hospitality'},
-  outcome:{ar:'جناح مكتمل الجاهزية قبل الافتتاح',en:'Booth fully ready ahead of opening'},
-  desc:{ar:'تنفيذ الأجنحة ومساحات العرض ضمن منظومة المشروع: من كاونتر الاستقبال وغرف الاجتماعات والمخزن إلى منطقة الضيافة، تُبنى وتُركّب وتُسلَّم جاهزة وفق جدول تركيب معتمد، ثم تُفكك بشكل منظم بعد الإغلاق.',
-        en:'Booths and display spaces delivered within the wider project system: from reception counter, meeting rooms and storage to the hospitality lounge, built, installed and handed over ready to an approved installation schedule, then dismantled in order after close.'},
-  delivs:[{ar:'أجنحة خاصة ومنصات عرض',en:'Custom booths & display stands'},
-          {ar:'استقبال واجتماعات وضيافة',en:'Reception, meeting & hospitality zones'},
-          {ar:'تركيب وتسليم قبل الافتتاح',en:'Installation & pre-opening handover'},
-          {ar:'تفكيك وإخلاء الموقع',en:'Dismantle & site clearance'}]},
  {ic:'mega',title:{ar:'الدعاية والإعلان والهوية البصرية',en:'Advertising & Visual Identity'},
   sub:{ar:'هوية · هوية موقع · لافتات · حملات',en:'Identity · venue identity · signage · campaigns'},
   outcome:{ar:'اتساق الهوية عبر جميع نقاط التماس',en:'Consistent identity across every touchpoint'},
@@ -963,11 +919,7 @@ var EXP=[
  {tag:'Key Experience',title:'Benchmark',role:{ar:'بيئة مشاريع كبرى',en:'Major project environment'},
   p:{ar:'خبرة ضمن بيئات مشاريع وفعاليات كبرى في المملكة، بمعايير تشغيلية منضبطة في التخطيط والتنسيق والتسليم.',
      en:'Experience within major project and event environments in the Kingdom, governed by disciplined operational standards in planning, coordination and delivery.'},
-  foot:{ar:'المملكة العربية السعودية',en:'Saudi Arabia'},yr:'KSA'},
- {tag:'Innovation',title:'BoothForge AI · BOQ Generator',role:{ar:'أدوات ذكاء اصطناعي داعمة',en:'Supporting AI tools'},
-  p:{ar:'تطوير أدوات تستند إلى الخبرة التنفيذية: إعداد أسرع لخيارات التصميم، مقترحات فنية قابلة للتصنيع، وجداول كميات منظمة للتسعير والمقارنة بين المورّدين.',
-     en:'Developing tools grounded in execution experience: faster design options, manufacturable proposals, and structured BOQs for pricing and supplier comparison.'},
-  foot:{ar:'قيد التطوير',en:'In development'},yr:'AI'}
+  foot:{ar:'المملكة العربية السعودية',en:'Saudi Arabia'},yr:'KSA'}
 ];
 var PROJ=[
  {n:'01',org:'HIVE · AWJ',title:{ar:'مهرجان كأس السعودية لسباق الخيل',en:'Saudi Cup Horse-Racing Festival'},
@@ -1017,15 +969,7 @@ var ROT={ar:['الفعاليات والمعارض','تصميم وتنفيذ مس
 var svcIdx=0,accIdx=0,rotIdx=0;
 function renderStatic(){
   document.getElementById('lede').innerHTML=LEDE[LANG];
-  document.getElementById('tools').innerHTML=TOOLS.map(function(x){return '<span><i></i>'+t(x)+'</span>'}).join('');
   document.getElementById('expchips').innerHTML=EXPERTISE.map(function(x){return '<span>'+t(x)+'</span>'}).join('');
-  var tl=TL.map(function(m){
-    var title=(typeof m.title==='string')?m.title:t(m.title);
-    var yr=(typeof m.yr==='string')?m.yr:t(m.yr);
-    return '<div class="tlmini"><span class="row"><b>'+title+'</b><span class="yr">'+yr+'</span></span>'
-      +'<span class="role">'+t(m.role)+'</span><p>'+t(m.p)+'</p></div>';
-  }).join('');
-  document.getElementById('tltrack').innerHTML=tl+tl;
   document.getElementById('acc').innerHTML=STEPS.map(function(s,i){
     return '<div class="accitem'+(i===accIdx?' on':'')+'"><button type="button" class="accbtn" onclick="pickAcc('+i+')">'
       +'<span class="n">0'+(i+1)+'</span>'+t(s.title)+'<span class="chev">▾</span></button>'
@@ -1033,12 +977,6 @@ function renderStatic(){
   }).join('');
   var items=MARQ[LANG].map(function(x){return '<span>'+x+'<i></i></span>'}).join('');
   document.getElementById('mtrack').innerHTML=items+items;
-  var chips=SERVICES.map(function(s,i){
-    return '<span class="svcchip'+(i===svcIdx?' on':'')+'"><i></i>'+t(s.title)+'</span>';
-  }).join('');
-  document.getElementById('svcMq1').innerHTML=chips+chips;
-  var chips2=EXPERTISE.map(function(x){return '<span class="svcchip"><i></i>'+t(x)+'</span>'}).join('');
-  document.getElementById('svcMq2').innerHTML=chips2+chips2;
   document.getElementById('expgrid').innerHTML=EXP.map(function(e){
     var title=(typeof e.title==='string')?e.title:t(e.title);
     return '<article class="card expcard tilt reveal in"><div class="tag">'+e.tag+'</div><h3>'+title+'</h3>'
@@ -1182,7 +1120,7 @@ renderStatic();renderServices();
 (function(){
   var figs=[].slice.call(document.querySelectorAll('.bffig'));if(!figs.length)return;
   var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-  lb.innerHTML='<button class="x" type="button" aria-label="Close">&times;</button><button class="l" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="r" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="stage"><img alt=""></div><div class="hint"></div><div class="cap"></div><div class="cnt"></div>';
+  lb.innerHTML='<button class="x" type="button" aria-label="Close">&times;</button><button class="l" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="r" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="stage"><img loading="lazy" decoding="async" alt=""></div><div class="hint"></div><div class="cap"></div><div class="cnt"></div>';
   document.body.appendChild(lb);
   var im=lb.querySelector('img'),st=lb.querySelector('.stage'),hint=lb.querySelector('.hint'),cap=lb.querySelector('.cap'),cnt=lb.querySelector('.cnt'),list=[],i=0,last=null;
   function show(k){i=(k+list.length)%list.length;var f=list[i],src=f.querySelector('img');
@@ -1217,6 +1155,52 @@ renderStatic();renderServices();
 <script>
 /* visitor counter: Vercel Web Analytics, only on the vercel.app link */
 if(/\.vercel\.app$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}
+</script>
+
+<script>
+/* Wrap deep sections in expandable <details>; content preserved, easily extensible:
+   add a section id to DEEP to make any future section collapsible. */
+(function(){
+ var DEEP=[['services','تفاصيل الخدمات'],['experience','تفاصيل الخبرة'],['why','تفاصيل القيمة المهنية']];
+ DEEP.forEach(function(pair){
+   var sec=document.getElementById(pair[0]); if(!sec) return;
+   var head=sec.querySelector('.sechead');
+   var d=document.createElement('details'); d.className='deep';
+   var sum=document.createElement('summary'); sum.textContent=pair[1]; d.appendChild(sum);
+   Array.from(sec.children).forEach(function(c){ if(c!==head) d.appendChild(c); });
+   sec.appendChild(d);
+ });
+ /* BoothForge: keep steps + 3 concepts visible; rest expandable */
+ var ai=document.getElementById('ailab');
+ if(ai){
+   var d=document.createElement('details'); d.className='deep';
+   var sum=document.createElement('summary'); sum.textContent='كل تفاصيل BoothForge وصوره'; d.appendChild(sum);
+   var keep=ai.querySelector('.sechead'), steps=ai.querySelector('.bfsteps');
+   var grid=ai.querySelector('.bfgrid4');
+   Array.from(ai.children).forEach(function(c){
+     if(c===keep||c===steps) return;
+     if(c===grid){ /* clone hidden concepts into details, keep 3 visible */
+       var g2=c.cloneNode(true); g2.querySelectorAll('figure').forEach(function(f,i){ if(i<3) f.remove(); });
+       c.querySelectorAll('figure').forEach(function(f,i){ if(i>=3) f.remove(); });
+       var h=document.createElement('h3'); h.className='bfh'; h.textContent='بقية صور التصاميم'; d.appendChild(h); d.appendChild(g2); return;
+     }
+     d.appendChild(c);
+   });
+   /* move concept heading+grid before details */
+   if(grid){ ai.appendChild(grid); }
+   ai.appendChild(d);
+ }
+ /* Hero deep cards expandable */
+ ['processCard','expertiseCard'].forEach(function(cls){
+   var card=document.querySelector('.bento .'+cls); if(!card) return;
+   var d=document.createElement('details'); d.className='deep';
+   var sum=document.createElement('summary');
+   var h=card.querySelector('h3'); sum.textContent=h?h.textContent:cls;
+   d.appendChild(sum);
+   card.parentNode.insertBefore(d,card); d.appendChild(card);
+   card.style.gridColumn='1/-1';
+ });
+})();
 </script>
 </body>
 </html>
