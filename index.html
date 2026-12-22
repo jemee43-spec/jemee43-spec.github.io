@@ -237,16 +237,33 @@ details.more:not([open])>summary .c{display:none}
 @media(min-width:760px){.vids{grid-template-columns:1fr 1fr}.vcard{aspect-ratio:4/5}}
 
 /* named projects */
-.pgrid{display:grid;gap:12px;margin-top:24px}
-.pc{padding:20px;border-radius:var(--r)}
-.pc .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.pc .num{font:800 13px var(--latin);color:var(--gold2);letter-spacing:.12em}
-.pc .org{font:700 11.5px var(--latin);color:var(--dim);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
-.pc h3{font-size:19px;line-height:1.4}
-.pc .r{color:var(--gold2);font-size:13.5px;font-weight:600;margin:4px 0 6px}
-.pc p{color:var(--mut);font-size:14.5px}
-@media(min-width:760px){.pgrid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1080px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+/* projects timeline */
+.ptl{position:relative;display:grid;gap:14px;margin-top:26px;padding-inline-start:28px}
+.ptl:before{content:"";position:absolute;inset-inline-start:8px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold2),rgba(217,177,69,.08))}
+.pj{position:relative;padding:20px}
+.pj:before{content:"";position:absolute;inset-inline-start:-27px;top:25px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--gold2);box-shadow:0 0 14px -2px rgba(255,200,90,.55)}
+.pj.now:before{background:var(--gold2);box-shadow:0 0 0 5px rgba(255,217,119,.16),0 0 20px rgba(255,200,90,.7)}
+.pjhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.pjyr{font:800 12.5px/1 var(--latin);color:#140f04;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:6px 11px;border-radius:999px;letter-spacing:.04em;direction:ltr}
+.pj .org{font:700 11.5px var(--latin);color:var(--dim);padding:4px 10px;border:1px solid var(--line);border-radius:999px}
+.pj h3{font-size:19px;line-height:1.4}
+.pj .r{color:var(--gold2);font-size:13.5px;font-weight:600;margin:4px 0 6px}
+.pj p{color:var(--mut);font-size:14.5px}
+.pjlogos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pjlogos:empty{display:none}
+.plg{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:6px 12px;border-radius:10px;background:linear-gradient(160deg,#fff 0%,#fbf7ee 60%,#f1e8d3 100%);box-shadow:0 0 0 1px rgba(255,217,119,.4)}
+.plg.nd{background:#022529;box-shadow:0 0 0 1px rgba(40,190,110,.55)}
+.plg img{display:block;height:var(--h,22px);width:auto}
+.pjmedia{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pjmedia:empty{display:none}
+.pjmedia figure{position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#111;border:1px solid rgba(232,192,92,.2);cursor:zoom-in}
+.pjmedia figure.hero{grid-column:1/-1;aspect-ratio:16/10}
+.pjmedia img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.pjmedia figure:hover img{transform:scale(1.05)}
+.pjmedia figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 12px 9px;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
+.pjmedia figure:not(.hero) figcaption{display:none}
+.pjmedia .vcard{grid-column:1/-1}
+@media(min-width:900px){.pj{padding:24px 26px}.pjbody:has(.pjmedia:not(:empty)){display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:start}.pjbody:has(.pjmedia:not(:empty)) .pjmedia{margin-top:0}}
 
 /* career */
 .tl{position:relative;margin-top:26px;padding-inline-start:28px}
@@ -453,32 +470,84 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
 
 <section id="projects"><div class="wrap">
   <div class="rv"><span class="kick">Projects</span>
-  <h2 class="sec" data-ar="مشاريع نفّذتها بالاسم" data-en="Projects I delivered, by name">مشاريع نفّذتها بالاسم</h2></div>
-  <div class="pgrid">
-    <article class="pc glass lift rv"><div class="top"><span class="num">01</span><span class="org">HIVE, AWJ</span></div>
-      <h3 data-ar="مهرجان كأس السعودية لسباق الخيل" data-en="Saudi Cup horse-racing festival">مهرجان كأس السعودية لسباق الخيل</h3>
-      <div class="r" data-ar="مسؤول التنفيذ والتركيب" data-en="Responsible for execution and installation">مسؤول التنفيذ والتركيب</div>
-      <p data-ar="تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد." data-en="Execution and installation of all branding, booths and realistic 3D installations.">تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد.</p></article>
-    <article class="pc glass lift rv"><div class="top"><span class="num">02</span><span class="org">HIVE, AWJ</span></div>
-      <h3 data-ar="يوم التأسيس السعودي" data-en="Saudi Founding Day">يوم التأسيس السعودي</h3>
-      <div class="r" data-ar="إشراف كامل على التنفيذ" data-en="Full execution supervision">إشراف كامل على التنفيذ</div>
-      <p data-ar="إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد." data-en="Supervised branding, booths, woodwork and 3D installations, following up suppliers to deliver on time.">إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد.</p></article>
-    <article class="pc glass lift rv"><div class="top"><span class="num">03</span><span class="org">HIVE, AWJ</span></div>
-      <h3 data-ar="اليوم الوطني السعودي 96" data-en="Saudi National Day 96">اليوم الوطني السعودي 96</h3>
-      <div class="r" data-ar="مسؤول ثلاث مناطق في سوق الديرة" data-en="Responsible for three zones at Souq Al-Deira">مسؤول ثلاث مناطق في سوق الديرة</div>
-      <p data-ar="تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق." data-en="Execution and installation of all event requirements across three zones.">تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق.</p></article>
-    <article class="pc glass lift rv"><div class="top"><span class="num">04</span><span class="org">HIVE, AWJ</span></div>
-      <h3 data-ar="أجنحة معارض لجهات كبرى" data-en="Exhibition booths for major clients">أجنحة معارض لجهات كبرى</h3>
-      <div class="r" data-ar="تنفيذ وإشراف" data-en="Execution and supervision">تنفيذ وإشراف</div>
-      <p data-ar="طيران الرياض، هيئة التأمين، التنفيذي، وزارة الحج والعمرة، ومشاريع في قطاع المطارات." data-en="Riyadh Air, the Insurance Authority, Tanfeethi, the Ministry of Hajj and Umrah, and airport-sector projects.">طيران الرياض، هيئة التأمين، التنفيذي، وزارة الحج والعمرة، ومشاريع في قطاع المطارات.</p></article>
-    <article class="pc glass lift rv"><div class="top"><span class="num">05</span><span class="org">Benchmark 2023</span></div>
-      <h3 data-ar="معرض الرياض الدولي للكتاب 2023" data-en="Riyadh International Book Fair 2023">معرض الرياض الدولي للكتاب 2023</h3>
-      <div class="r" data-ar="استلام الموقع والتجهيز والتركيب" data-en="Site handover, preparation and installation">استلام الموقع والتجهيز والتركيب</div>
-      <p data-ar="تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة." data-en="Venue preparation, supplier mobilisation and installation to design, schedule and budget, including suspended-book installations on a tight deadline.">تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة.</p></article>
-    <article class="pc glass lift rv"><div class="top"><span class="num">06</span><span class="org">Benchmark 2023–2025</span></div>
-      <h3 data-ar="مهرجانات ومعارض وحفلات" data-en="Festivals, exhibitions and concerts">مهرجانات ومعارض وحفلات</h3>
-      <div class="r" data-ar="مشتريات ولوجستيات وتجهيز مواقع" data-en="Procurement, logistics and venue preparation">مشتريات ولوجستيات وتجهيز مواقع</div>
-      <p data-ar="مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك." data-en="Al-Waleemah Festival, Riyadh Film Exhibition, Amateur Theatre Clubs Festival and Benchmark-produced concerts.">مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك.</p></article>
+  <h2 class="sec" data-ar="مشاريع نفّذتها بالاسم" data-en="Projects I delivered, by name">مشاريع نفّذتها بالاسم</h2>
+  <p class="sub" data-ar="من الأحدث إلى الأقدم، مع الجهة ودوري في كل مشروع" data-en="Newest first, with the client and my role on each project">من الأحدث إلى الأقدم، مع الجهة ودوري في كل مشروع</p></div>
+  <!-- Each project: add photos inside .pjmedia as <figure class="hero"> (first, large) then <figure> thumbs,
+       and a video as <div class="vcard" data-src="..."><img class="poster" ...><button class="play" ...></button></div>.
+       Empty .pjmedia stays hidden. Files go in assets/img/projects/<data-project>/ -->
+  <div class="ptl">
+    <article class="pj glass rv now" data-project="national-day-96">
+      <div class="pjhead"><span class="pjyr" data-ar="2026" data-en="2026">2026</span><span class="org">HIVE, AWJ</span></div>
+      <div class="pjbody">
+        <div class="pjtext">
+          <h3 data-ar="اليوم الوطني السعودي 96" data-en="Saudi National Day 96">اليوم الوطني السعودي 96</h3>
+          <div class="r" data-ar="مسؤول ثلاث مناطق في سوق الديرة" data-en="Responsible for three zones at Souq Al-Deira">مسؤول ثلاث مناطق في سوق الديرة</div>
+          <p data-ar="تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق." data-en="Execution and installation of all event requirements across three zones.">تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق.</p>
+          <div class="pjlogos"><span class="plg nd"><img src="assets/img/brands/national-day-96.webp" style="--h:22px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></span></div>
+        </div>
+        <div class="pjmedia"></div>
+      </div>
+    </article>
+    <article class="pj glass rv" data-project="saudi-cup">
+      <div class="pjhead"><span class="pjyr" data-ar="2025 – 2026" data-en="2025 – 2026">2025 – 2026</span><span class="org">HIVE, AWJ</span></div>
+      <div class="pjbody">
+        <div class="pjtext">
+          <h3 data-ar="مهرجان كأس السعودية لسباق الخيل" data-en="Saudi Cup horse-racing festival">مهرجان كأس السعودية لسباق الخيل</h3>
+          <div class="r" data-ar="مسؤول التنفيذ والتركيب" data-en="Responsible for execution and installation">مسؤول التنفيذ والتركيب</div>
+          <p data-ar="تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد." data-en="Execution and installation of all branding, booths and realistic 3D installations.">تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد.</p>
+          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/saudi-cup.webp" style="--h:28px" width="283" height="240" alt="Saudi Cup" loading="lazy"></span></div>
+        </div>
+        <div class="pjmedia"></div>
+      </div>
+    </article>
+    <article class="pj glass rv" data-project="founding-day">
+      <div class="pjhead"><span class="pjyr" data-ar="2025 – 2026" data-en="2025 – 2026">2025 – 2026</span><span class="org">HIVE, AWJ</span></div>
+      <div class="pjbody">
+        <div class="pjtext">
+          <h3 data-ar="يوم التأسيس السعودي" data-en="Saudi Founding Day">يوم التأسيس السعودي</h3>
+          <div class="r" data-ar="إشراف كامل على التنفيذ" data-en="Full execution supervision">إشراف كامل على التنفيذ</div>
+          <p data-ar="إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد." data-en="Supervised branding, booths, woodwork and 3D installations, following up suppliers to deliver on time.">إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد.</p>
+          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/founding-day.webp" style="--h:22px" width="593" height="180" alt="Saudi Founding Day" loading="lazy"></span></div>
+        </div>
+        <div class="pjmedia"></div>
+      </div>
+    </article>
+    <article class="pj glass rv" data-project="exhibition-booths">
+      <div class="pjhead"><span class="pjyr" data-ar="2025 – 2026" data-en="2025 – 2026">2025 – 2026</span><span class="org">HIVE, AWJ</span></div>
+      <div class="pjbody">
+        <div class="pjtext">
+          <h3 data-ar="أجنحة معارض لجهات كبرى" data-en="Exhibition booths for major clients">أجنحة معارض لجهات كبرى</h3>
+          <div class="r" data-ar="تنفيذ وإشراف" data-en="Execution and supervision">تنفيذ وإشراف</div>
+          <p data-ar="طيران الرياض، هيئة التأمين، التنفيذي، وزارة الحج والعمرة، ومشاريع في قطاع المطارات." data-en="Riyadh Air, the Insurance Authority, Tanfeethi, the Ministry of Hajj and Umrah, and airport-sector projects.">طيران الرياض، هيئة التأمين، التنفيذي، وزارة الحج والعمرة، ومشاريع في قطاع المطارات.</p>
+          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/riyadh-air.webp" style="--h:20px" width="523" height="180" alt="Riyadh Air" loading="lazy"></span><span class="plg"><img src="assets/img/brands/insurance-authority.webp" style="--h:22px" width="257" height="112" alt="Insurance Authority" loading="lazy"></span><span class="plg"><img src="assets/img/brands/tanfeethi.webp" style="--h:26px" width="224" height="161" alt="Altanfeethi" loading="lazy"></span><span class="plg"><img src="assets/img/brands/hajj-umrah.webp" style="--h:22px" width="531" height="180" alt="Ministry of Hajj and Umrah" loading="lazy"></span></div>
+        </div>
+        <div class="pjmedia"><figure class="hero"><img src="assets/img/work/p18.webp" width="694" height="521" loading="lazy" alt="Tanfeethi booth"><figcaption><span data-ar="جناح التنفيذي" data-en="Tanfeethi booth">جناح التنفيذي</span></figcaption></figure></div>
+      </div>
+    </article>
+    <article class="pj glass rv" data-project="book-fair-2023">
+      <div class="pjhead"><span class="pjyr" data-ar="2023" data-en="2023">2023</span><span class="org">Benchmark</span></div>
+      <div class="pjbody">
+        <div class="pjtext">
+          <h3 data-ar="معرض الرياض الدولي للكتاب 2023" data-en="Riyadh International Book Fair 2023">معرض الرياض الدولي للكتاب 2023</h3>
+          <div class="r" data-ar="استلام الموقع والتجهيز والتركيب" data-en="Site handover, preparation and installation">استلام الموقع والتجهيز والتركيب</div>
+          <p data-ar="تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة." data-en="Venue preparation, supplier mobilisation and installation to design, schedule and budget, including suspended-book installations on a tight deadline.">تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة.</p>
+          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/book-fair.webp" style="--h:20px" width="610" height="180" alt="Riyadh International Book Fair" loading="lazy"></span></div>
+        </div>
+        <div class="pjmedia"></div>
+      </div>
+    </article>
+    <article class="pj glass rv" data-project="benchmark-festivals">
+      <div class="pjhead"><span class="pjyr" data-ar="2023 – 2025" data-en="2023 – 2025">2023 – 2025</span><span class="org">Benchmark</span></div>
+      <div class="pjbody">
+        <div class="pjtext">
+          <h3 data-ar="مهرجانات ومعارض وحفلات" data-en="Festivals, exhibitions and concerts">مهرجانات ومعارض وحفلات</h3>
+          <div class="r" data-ar="مشتريات ولوجستيات وتجهيز مواقع" data-en="Procurement, logistics and venue preparation">مشتريات ولوجستيات وتجهيز مواقع</div>
+          <p data-ar="مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك." data-en="Al-Waleemah Festival, Riyadh Film Exhibition, Amateur Theatre Clubs Festival and Benchmark-produced concerts.">مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك.</p>
+          <div class="pjlogos"></div>
+        </div>
+        <div class="pjmedia"></div>
+      </div>
+    </article>
   </div>
 </div></section>
 
@@ -660,9 +729,10 @@ document.querySelectorAll('.vcard').forEach(function(card){card.querySelector('.
   function show(k){i=(k+list.length)%list.length;var f=list[i],s=f.querySelector('img');im.src=s.src;im.alt=s.alt;var c=f.querySelector('figcaption span')||f.querySelector('figcaption');cap.textContent=c?c.textContent.trim():'';}
   function open(f,g){list=g;show(g.indexOf(f));lb.classList.add('open');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus();}
   function close(){lb.classList.remove('open');document.documentElement.style.overflow='';}
-  function bind(sel){var g=[].slice.call(document.querySelectorAll(sel));g.forEach(function(f){f.tabIndex=0;f.setAttribute('role','button');
+  function bind(sel){bindList([].slice.call(document.querySelectorAll(sel)))}
+  function bindList(g){g.forEach(function(f){f.tabIndex=0;f.setAttribute('role','button');
     f.addEventListener('click',function(){open(f,g)});f.addEventListener('keydown',function(e){if(e.key==='Enter'){open(f,g)}});});}
-  bind('#work .gi');bind('.bfrow figure');
+  bind('#work .gi');bind('.bfrow figure');[].forEach.call(document.querySelectorAll('.pjmedia'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});
   lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.n').onclick=function(e){e.stopPropagation();show(i+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
