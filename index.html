@@ -57,7 +57,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;left:0;top:0;
   background:radial-gradient(circle,rgba(255,200,90,.13),transparent 62%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
-#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--goldgrad);transform-origin:right;transform:scaleX(0)}
+#progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--gold),var(--gold2) 60%,#fff1c2);box-shadow:0 0 10px rgba(255,200,90,.75),0 0 2px rgba(255,241,194,.9);transform-origin:right;transform:scaleX(0);will-change:transform}
+#ptrack{position:fixed;top:0;left:0;right:0;height:4px;z-index:59;background:rgba(232,192,92,.14);pointer-events:none}
 [dir=ltr] #progress{transform-origin:left}
 
 /* shared */
@@ -286,6 +287,15 @@ details.more:not([open])>summary .c{display:none}
 .ti{position:relative;padding:4px 0 20px}
 .ti:before{content:"";position:absolute;inset-inline-start:-27px;top:10px;width:14px;height:14px;border-radius:50%;background:#050505;border:2px solid var(--gold2);box-shadow:0 0 14px rgba(255,200,90,.6)}
 .ti.now:before{background:var(--gold2)}
+.tl:after{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;transform-origin:top;transform:scaleY(var(--p,1));background:linear-gradient(180deg,#fff1c2,var(--gold2) 40%,var(--gold));box-shadow:0 0 10px rgba(255,200,90,.65)}
+.ti{z-index:1}
+.js .tl:before{background:rgba(232,192,92,.22)}
+.js .tl.on:after{transition:transform .25s linear}
+.js .tl.on .ti:before{transition:background .45s ease,box-shadow .45s ease,transform .45s ease}
+.js .tl.on .ti.now:not(.lit):before{background:#050505;box-shadow:0 0 14px rgba(255,200,90,.45)}
+.js .ti.lit:before{background:var(--gold2);box-shadow:0 0 0 4px rgba(255,217,119,.14),0 0 16px rgba(255,200,90,.6)}
+.js .ti.cur:before{transform:scale(1.25);animation:dotglow 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.js .tl.on:after,.js .tl.on .ti:before{transition:none}.js .ti.cur:before{animation:none}}
 .ti .yr{font:700 12.5px var(--latin);color:var(--gold2);letter-spacing:.06em}
 .ti h3{font-size:17px;line-height:1.45;margin-top:2px}
 .ti h3 .co{display:block;font-size:14px;color:var(--dim);font-weight:500;font-family:var(--latin)}
@@ -341,7 +351,7 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div><div id="ptrack" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
 
 <nav id="nav"><div class="wrap navin">
   <a class="logo" href="#top"><span class="mark">MJ</span><span><span data-ar="جميل جبقجي" data-en="Jameel Jubukjee">جميل جبقجي</span><small data-ar="مدير مشاريع فعاليات ومعارض" data-en="Events &amp; Exhibitions PM">مدير مشاريع فعاليات ومعارض</small></span></a>
@@ -709,19 +719,19 @@ var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
   var w=t.scrollWidth||1,k=Math.max(0,Math.ceil((Math.max(m.clientWidth,1600))/w)-1);for(var i=0;i<k;i++)base.forEach(cl);
   [].slice.call(t.children).forEach(cl);});})();
 /* projects timeline: line fills and dots light up as you scroll */
-(function(){var t=document.querySelector('.ptl');if(!t)return;var items=[].slice.call(t.querySelectorAll('.pj')),busy=false;
+[['.ptl','.pj',32,10],['.tl','.ti',17,6]].forEach(function(c){var t=document.querySelector(c[0]);if(!t)return;var items=[].slice.call(t.querySelectorAll(c[1])),busy=false;
   function upd(){busy=false;var vh=window.innerHeight||document.documentElement.clientHeight,mark=vh*0.55,r=t.getBoundingClientRect();
-    var p=(mark-r.top-10)/Math.max(r.height-20,1);p=p<0?0:p>1?1:p;t.style.setProperty('--p',p.toFixed(4));
-    var cur=-1;items.forEach(function(el,i){var y=el.getBoundingClientRect().top+32;var on=y<=mark;el.classList.toggle('lit',on);if(on)cur=i;});
+    var p=(mark-r.top-c[3])/Math.max(r.height-2*c[3],1);p=p<0?0:p>1?1:p;t.style.setProperty('--p',p.toFixed(4));
+    var cur=-1;items.forEach(function(el,i){var y=el.getBoundingClientRect().top+c[2];var on=y<=mark;el.classList.toggle('lit',on);if(on)cur=i;});
     items.forEach(function(el,i){el.classList.toggle('cur',i===cur);});}
   function req(){if(!busy){busy=true;requestAnimationFrame(upd);}}
-  upd();t.classList.add('on');addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('orientationchange',req);})();
+  upd();t.classList.add('on');addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('orientationchange',req);});
 
 /* nav, progress bar, dock */
 (function(){var nav=document.getElementById('nav'),bar=document.getElementById('progress'),dock=document.getElementById('dock'),ct=document.getElementById('contact');
   function f(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>10);
     bar.style.transform='scaleX('+(h>0?y/h:0)+')';dock.classList.toggle('hide',ct.getBoundingClientRect().top<innerHeight*.75);}
-  addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
+  var bz=false;function q(){if(!bz){bz=true;requestAnimationFrame(function(){bz=false;f();});}}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('orientationchange',q);addEventListener('load',f);f();})();
 
 /* scroll reveal with a failsafe so nothing stays dim */
 (function(){var els=[].slice.call(document.querySelectorAll('.rv'));function all(){els.forEach(function(e){e.classList.add('in')})}
