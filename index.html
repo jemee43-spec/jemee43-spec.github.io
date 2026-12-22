@@ -263,7 +263,12 @@ details.more:not([open])>summary .c{display:none}
 .pjmedia figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 12px 9px;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
 .pjmedia figure:not(.hero) figcaption{display:none}
 .pjmedia .vcard{grid-column:1/-1}
-@media(min-width:900px){.pj{padding:24px 26px}.pjbody:has(.pjmedia:not(:empty)){display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:start}.pjbody:has(.pjmedia:not(:empty)) .pjmedia{margin-top:0}}
+@media(min-width:900px){.pj{padding:24px 26px}
+ .pjbody{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t l";column-gap:30px;align-items:center}
+ .pjtext{grid-area:t}.pjlogos{grid-area:l;margin-top:0;justify-content:flex-end;max-width:380px}.pjmedia{grid-area:m;margin-top:0}
+ .pjbody:has(.pjmedia:not(:empty)){grid-template-columns:1fr 1.05fr;grid-template-areas:"t m" "l m";align-items:start}
+ .pjbody:has(.pjmedia:not(:empty)) .pjlogos{justify-content:flex-start;max-width:none;margin-top:14px;align-self:start}
+ .plg{height:54px;padding:8px 16px;border-radius:12px}.plg img{height:calc(var(--h,22px)*1.3)}}
 
 /* career */
 .tl{position:relative;margin-top:26px;padding-inline-start:28px}
@@ -483,8 +488,8 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <h3 data-ar="اليوم الوطني السعودي 96" data-en="Saudi National Day 96">اليوم الوطني السعودي 96</h3>
           <div class="r" data-ar="مسؤول ثلاث مناطق في سوق الديرة" data-en="Responsible for three zones at Souq Al-Deira">مسؤول ثلاث مناطق في سوق الديرة</div>
           <p data-ar="تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق." data-en="Execution and installation of all event requirements across three zones.">تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق.</p>
-          <div class="pjlogos"><span class="plg nd"><img src="assets/img/brands/national-day-96.webp" style="--h:22px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></span></div>
         </div>
+        <div class="pjlogos"><span class="plg nd"><img src="assets/img/brands/national-day-96.webp" style="--h:22px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></span></div>
         <div class="pjmedia"></div>
       </div>
     </article>
@@ -495,8 +500,8 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <h3 data-ar="مهرجان كأس السعودية لسباق الخيل" data-en="Saudi Cup horse-racing festival">مهرجان كأس السعودية لسباق الخيل</h3>
           <div class="r" data-ar="مسؤول التنفيذ والتركيب" data-en="Responsible for execution and installation">مسؤول التنفيذ والتركيب</div>
           <p data-ar="تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد." data-en="Execution and installation of all branding, booths and realistic 3D installations.">تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد.</p>
-          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/saudi-cup.webp" style="--h:28px" width="283" height="240" alt="Saudi Cup" loading="lazy"></span></div>
         </div>
+        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/saudi-cup.webp" style="--h:28px" width="283" height="240" alt="Saudi Cup" loading="lazy"></span></div>
         <div class="pjmedia"></div>
       </div>
     </article>
@@ -507,8 +512,8 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <h3 data-ar="يوم التأسيس السعودي" data-en="Saudi Founding Day">يوم التأسيس السعودي</h3>
           <div class="r" data-ar="إشراف كامل على التنفيذ" data-en="Full execution supervision">إشراف كامل على التنفيذ</div>
           <p data-ar="إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد." data-en="Supervised branding, booths, woodwork and 3D installations, following up suppliers to deliver on time.">إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد.</p>
-          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/founding-day.webp" style="--h:22px" width="593" height="180" alt="Saudi Founding Day" loading="lazy"></span></div>
         </div>
+        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/founding-day.webp" style="--h:22px" width="593" height="180" alt="Saudi Founding Day" loading="lazy"></span></div>
         <div class="pjmedia"></div>
       </div>
     </article>
@@ -519,8 +524,8 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <h3 data-ar="أجنحة معارض لجهات كبرى" data-en="Exhibition booths for major clients">أجنحة معارض لجهات كبرى</h3>
           <div class="r" data-ar="تنفيذ وإشراف" data-en="Execution and supervision">تنفيذ وإشراف</div>
           <p data-ar="طيران الرياض، هيئة التأمين، التنفيذي، وزارة الحج والعمرة، ومشاريع في قطاع المطارات." data-en="Riyadh Air, the Insurance Authority, Tanfeethi, the Ministry of Hajj and Umrah, and airport-sector projects.">طيران الرياض، هيئة التأمين، التنفيذي، وزارة الحج والعمرة، ومشاريع في قطاع المطارات.</p>
-          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/riyadh-air.webp" style="--h:20px" width="523" height="180" alt="Riyadh Air" loading="lazy"></span><span class="plg"><img src="assets/img/brands/insurance-authority.webp" style="--h:22px" width="257" height="112" alt="Insurance Authority" loading="lazy"></span><span class="plg"><img src="assets/img/brands/tanfeethi.webp" style="--h:26px" width="224" height="161" alt="Altanfeethi" loading="lazy"></span><span class="plg"><img src="assets/img/brands/hajj-umrah.webp" style="--h:22px" width="531" height="180" alt="Ministry of Hajj and Umrah" loading="lazy"></span></div>
         </div>
+        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/riyadh-air.webp" style="--h:20px" width="523" height="180" alt="Riyadh Air" loading="lazy"></span><span class="plg"><img src="assets/img/brands/insurance-authority.webp" style="--h:22px" width="257" height="112" alt="Insurance Authority" loading="lazy"></span><span class="plg"><img src="assets/img/brands/tanfeethi.webp" style="--h:26px" width="224" height="161" alt="Altanfeethi" loading="lazy"></span><span class="plg"><img src="assets/img/brands/hajj-umrah.webp" style="--h:22px" width="531" height="180" alt="Ministry of Hajj and Umrah" loading="lazy"></span></div>
         <div class="pjmedia"><figure class="hero"><img src="assets/img/work/p18.webp" width="694" height="521" loading="lazy" alt="Tanfeethi booth"><figcaption><span data-ar="جناح التنفيذي" data-en="Tanfeethi booth">جناح التنفيذي</span></figcaption></figure></div>
       </div>
     </article>
@@ -531,8 +536,8 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <h3 data-ar="معرض الرياض الدولي للكتاب 2023" data-en="Riyadh International Book Fair 2023">معرض الرياض الدولي للكتاب 2023</h3>
           <div class="r" data-ar="استلام الموقع والتجهيز والتركيب" data-en="Site handover, preparation and installation">استلام الموقع والتجهيز والتركيب</div>
           <p data-ar="تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة." data-en="Venue preparation, supplier mobilisation and installation to design, schedule and budget, including suspended-book installations on a tight deadline.">تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة.</p>
-          <div class="pjlogos"><span class="plg"><img src="assets/img/brands/book-fair.webp" style="--h:20px" width="610" height="180" alt="Riyadh International Book Fair" loading="lazy"></span></div>
         </div>
+        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/book-fair.webp" style="--h:20px" width="610" height="180" alt="Riyadh International Book Fair" loading="lazy"></span></div>
         <div class="pjmedia"></div>
       </div>
     </article>
@@ -543,8 +548,8 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <h3 data-ar="مهرجانات ومعارض وحفلات" data-en="Festivals, exhibitions and concerts">مهرجانات ومعارض وحفلات</h3>
           <div class="r" data-ar="مشتريات ولوجستيات وتجهيز مواقع" data-en="Procurement, logistics and venue preparation">مشتريات ولوجستيات وتجهيز مواقع</div>
           <p data-ar="مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك." data-en="Al-Waleemah Festival, Riyadh Film Exhibition, Amateur Theatre Clubs Festival and Benchmark-produced concerts.">مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك.</p>
-          <div class="pjlogos"></div>
         </div>
+        <div class="pjlogos"></div>
         <div class="pjmedia"></div>
       </div>
     </article>
