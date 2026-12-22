@@ -273,7 +273,7 @@ details.more:not([open])>summary .c{display:none}
 .pjmedia:empty{display:none}
 .pjmedia figure{position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#111;border:1px solid rgba(232,192,92,.2);cursor:zoom-in}
 .pjmedia figure.hero{grid-column:1/-1;aspect-ratio:16/10}
-.pjmedia img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.pjmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .pjmedia figure:hover img{transform:scale(1.05)}
 .pjmedia figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 12px 9px;font-size:12.5px;font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
 .pjmedia figure:not(.hero) figcaption{display:none}
