@@ -242,22 +242,20 @@ details.more:not([open])>summary .c{display:none}
 @media(min-width:760px){.vids{grid-template-columns:1fr 1fr}.vcard{aspect-ratio:4/5}}
 
 /* at events */
-.evg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}
-.ev{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#0d0d0f;aspect-ratio:3/4;border:1px solid rgba(232,192,92,.18)}
-.ev.feat{grid-column:1/-1;aspect-ratio:4/5}
-.ev img,.ev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ev.feat img{object-position:50% 25%}
+.evhero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.evhero .lead{grid-column:1/-1;aspect-ratio:1600/1064}
+.evhero .side{aspect-ratio:1600/1064}
+.evm{columns:2;column-gap:10px;margin-top:10px}
+.evm .ev{break-inside:avoid;display:block;margin:0 0 10px}
+.ev{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#0d0d0f;border:1px solid rgba(232,192,92,.14);transform:translateZ(0);transition:border-color .5s,box-shadow .5s}
+.evhero .ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.evm .ev img,.evm .ev video{display:block;width:100%;height:auto}
+.ev:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);pointer-events:none}
 .ev.ph{cursor:zoom-in}
-.ev.ph img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.ev.ph:hover img{transform:scale(1.06)}
-.ev .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.9));pointer-events:none;z-index:1}
-.ev figcaption{position:absolute;z-index:2;inset-inline:12px;bottom:11px;font-size:13.5px;font-weight:600;line-height:1.45}
-.ev figcaption small{display:block;font-size:11.5px;color:var(--gold2);font-weight:600;margin-bottom:2px}
-.ev.feat figcaption,.ev.wide figcaption{inset-inline:16px;bottom:16px;font-size:16px}
-.ev.wide{grid-column:1/-1;aspect-ratio:3/2}
-.ev .vtag{position:absolute;z-index:2;top:10px;inset-inline-start:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);font:700 11px/1 var(--latin);color:#fff;letter-spacing:.04em}
-.ev .vtag:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
-@media(min-width:900px){.evg{grid-template-columns:repeat(4,1fr);gap:14px}.ev.feat{grid-column:span 2;aspect-ratio:1/1}.ev.wide{grid-column:span 2;aspect-ratio:3/2}.ev.feat img{object-position:50% 22%}}
+.ev.ph img{transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s}
+@media(hover:hover){.ev.ph:hover{border-color:rgba(232,192,92,.55);box-shadow:0 18px 40px -18px rgba(232,192,92,.35)}.ev.ph:hover img{transform:scale(1.04);filter:brightness(1.06)}}
+@media(min-width:900px){.evhero{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px}.evhero .lead{grid-column:auto;grid-row:span 2}.evhero .side{aspect-ratio:auto}.evm{columns:4;column-gap:14px;margin-top:14px}.evm .ev{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.ev.ph img{transition:none}}
 
 /* named projects */
 /* projects timeline */
@@ -570,352 +568,29 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
   <div class="rv"><span class="kick">At Events</span>
   <h2 class="sec" data-ar="في الفعاليات والمؤتمرات" data-en="At events &amp; conferences">في الفعاليات والمؤتمرات</h2>
   <p class="sub" data-ar="لقطات من الميدان مع الفريق في فعاليات ومعارض عملت عليها، من جدة سوبردوم إلى معرض الرياض الدولي للكتاب." data-en="Moments with the team from events and exhibitions I worked on, from Jeddah Superdome to the Riyadh International Book Fair.">لقطات من الميدان مع الفريق في فعاليات ومعارض عملت عليها، من جدة سوبردوم إلى معرض الرياض الدولي للكتاب.</p></div>
-  <div class="evg">
-    <figure class="ev ph feat rv"><img src="assets/img/events/jeddah-superdome-solo.webp" width="750" height="1000" loading="lazy" alt="Jameel at Events in Jeddah, Jeddah Superdome"></figure>
-    <figure class="ev ph feat rv"><img src="assets/img/projects/benchmark-festivals/d13.webp" width="787" height="1400" loading="lazy" style="object-position:50% 40%" alt="Jameel at the Theatrical Amateur Clubs Festival 2024"></figure>
-    <figure class="ev evv rv"><video muted loop playsinline preload="none" poster="assets/img/events/site-build-poster.webp" data-src="assets/video/events/site-build.mp4" width="480" height="854" aria-label="Jameel on a Benchmark build site"></video></figure>
+  <div class="evhero">
+    <figure class="ev ph lead rv"><img src="assets/img/events/awards-stage-benchmark-owner.webp" width="1600" height="1064" loading="lazy" alt="Jameel with the owner of Benchmark on the awards stage"></figure>
+    <figure class="ev ph side rv"><img src="assets/img/events/awards-stage-team.webp" width="1600" height="1064" loading="lazy" alt="The full crew on the awards stage"></figure>
+    <figure class="ev ph side rv"><img src="assets/img/events/awards-stage-team-2.webp" width="1600" height="1064" loading="lazy" alt="Group photo on the awards stage"></figure>
+  </div>
+  <div class="evm">
+    <figure class="ev ph rv"><img src="assets/img/events/jeddah-superdome-solo.webp" width="750" height="1000" loading="lazy" alt="Jameel at Events in Jeddah, Jeddah Superdome"></figure>
+    <figure class="ev ph rv"><img src="assets/img/events/ramadan-concert-team.webp" width="1600" height="1067" loading="lazy" alt="Jameel with the Benchmark team at the Mohamed Ramadan concert, Jeddah Superdome"></figure>
+    <figure class="ev evv rv"><video style="aspect-ratio:480/854" muted loop playsinline preload="none" poster="assets/img/events/site-build-poster.webp" data-src="assets/video/events/site-build.mp4" width="480" height="854" aria-label="Jameel on a Benchmark build site"></video></figure>
+    <figure class="ev ph rv"><img src="assets/img/events/night-shoot-crane.webp" width="619" height="1100" loading="lazy" alt="Jameel with colleagues under a camera crane at a night event"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/bookfair-hanging-books.webp" width="900" height="1600" loading="lazy" alt="Hanging books aisle at the Riyadh International Book Fair"></figure>
-    <figure class="ev evv rv"><video muted loop playsinline preload="none" poster="assets/img/events/bookfair-aisle-poster.webp" data-src="assets/video/events/bookfair-aisle.mp4" width="720" height="1280" aria-label="Walking the Riyadh International Book Fair aisles"></video></figure>
-    <figure class="ev evv rv"><video muted loop playsinline preload="none" poster="assets/img/events/bookfair-team-poster.webp" data-src="assets/video/events/bookfair-team.mp4" width="720" height="1280" aria-label="The team celebrating the close of the Riyadh International Book Fair"></video></figure>
-    <figure class="ev ph wide rv"><img src="assets/img/events/awards-stage-benchmark-owner.webp" width="1600" height="1064" loading="lazy" style="object-position:50% 35%" alt="Jameel with the owner of Benchmark on the awards stage"></figure>
-    <figure class="ev ph wide rv"><img src="assets/img/events/awards-stage-team.webp" width="1600" height="1064" loading="lazy" style="object-position:50% 55%" alt="The full crew on the awards stage"></figure>
-    <figure class="ev ph wide rv"><img src="assets/img/events/ramadan-concert-team.webp" width="1600" height="1067" loading="lazy" style="object-position:50% 35%" alt="Jameel with the Benchmark team at the Mohamed Ramadan concert, Jeddah Superdome"></figure>
-    <figure class="ev ph wide rv"><img src="assets/img/events/bookfair-team-selfie.webp" width="1600" height="899" loading="lazy" style="object-position:50% 30%" alt="Jameel with the Benchmark team at the Riyadh International Book Fair"></figure>
-    <figure class="ev ph wide rv"><img src="assets/img/events/awards-stage-team-2.webp" width="1600" height="1064" loading="lazy" style="object-position:50% 55%" alt="Group photo on the awards stage"></figure>
-    <figure class="ev ph rv"><img src="assets/img/events/night-shoot-crane.webp" width="619" height="1100" loading="lazy" style="object-position:50% 40%" alt="Jameel with colleagues under a camera crane at a night event"></figure>
-    <figure class="ev ph rv"><img src="assets/img/events/night-courtyard-team.webp" width="619" height="1100" loading="lazy" style="object-position:50% 48%" alt="Jameel with the team in a lit courtyard"></figure>
-    <figure class="ev ph rv"><img src="assets/img/events/night-event-selfie.webp" width="619" height="1100" loading="lazy" style="object-position:50% 45%" alt="Jameel with a colleague at a night event"></figure>
+    <figure class="ev ph rv"><img src="assets/img/projects/benchmark-festivals/d13.webp" width="787" height="1400" loading="lazy" alt="Jameel at the Theatrical Amateur Clubs Festival 2024"></figure>
+    <figure class="ev ph rv"><img src="assets/img/events/bookfair-team-selfie.webp" width="1600" height="899" loading="lazy" alt="Jameel with the Benchmark team at the Riyadh International Book Fair"></figure>
+    <figure class="ev ph rv"><img src="assets/img/events/night-courtyard-team.webp" width="619" height="1100" loading="lazy" alt="Jameel with the team in a lit courtyard"></figure>
+    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/bookfair-aisle-poster.webp" data-src="assets/video/events/bookfair-aisle.mp4" width="720" height="1280" aria-label="Walking the Riyadh International Book Fair aisles"></video></figure>
     <figure class="ev ph rv"><img src="assets/img/events/cassette-90s-night.webp" width="618" height="1100" loading="lazy" alt="Giant 90s cassette installation at night"></figure>
-    <figure class="ev evv rv"><video muted loop playsinline preload="none" poster="assets/img/events/cassette-90s-print-poster.webp" data-src="assets/video/events/cassette-90s-print.mp4" width="720" height="1280" aria-label="Laying out prints for the 90s cassette event"></video></figure>
+    <figure class="ev ph rv"><img src="assets/img/events/night-event-selfie.webp" width="619" height="1100" loading="lazy" alt="Jameel with a colleague at a night event"></figure>
+    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/bookfair-team-poster.webp" data-src="assets/video/events/bookfair-team.mp4" width="720" height="1280" aria-label="The team celebrating the close of the Riyadh International Book Fair"></video></figure>
     <figure class="ev ph rv"><img src="assets/img/events/neon-heart.webp" width="825" height="1100" loading="lazy" alt="Neon heart activation at night"></figure>
+    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/cassette-90s-print-poster.webp" data-src="assets/video/events/cassette-90s-print.mp4" width="720" height="1280" aria-label="Laying out prints for the 90s cassette event"></video></figure>
     <figure class="ev ph rv"><img src="assets/img/events/jerash-shipment.webp" width="619" height="1100" loading="lazy" alt="Loading artisan shipments for the Jerash Festival"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/bookfair-gold-booth.webp" width="619" height="1100" loading="lazy" alt="Hanging books booth at the Riyadh International Book Fair"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/bookfair-book-wall.webp" width="619" height="1100" loading="lazy" alt="Book cover wall at the Riyadh International Book Fair"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/ssup-activation.webp" width="825" height="1100" loading="lazy" alt="ssup balloon and mirror activation"></figure>
   </div>
 </div></section>
-
-<section id="projects"><div class="wrap">
-  <div class="rv"><span class="kick">Projects</span>
-  <h2 class="sec" data-ar="مشاريع نفّذتها بالاسم" data-en="Projects I delivered, by name">مشاريع نفّذتها بالاسم</h2>
-  <p class="sub" data-ar="من الأحدث إلى الأقدم، مع الجهة ودوري في كل مشروع" data-en="Newest first, with the client and my role on each project">من الأحدث إلى الأقدم، مع الجهة ودوري في كل مشروع</p></div>
-  <!-- Each project: add photos inside .pjmedia as <figure class="hero"> (first, large) then <figure> thumbs,
-       and a video as <div class="vcard" data-src="..."><img class="poster" ...><button class="play" ...></button></div>.
-       Empty .pjmedia stays hidden. Files go in assets/img/projects/<data-project>/ -->
-  <div class="ptl">
-    <article class="pj glass rv now" data-project="qiddiya-fan-zone">
-      <div class="pjhead"><span class="pjyr" data-ar="2026" data-en="2026">2026</span><span class="org">HIVE, AWJ</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="منطقة المشجعين لمدينة القدية" data-en="Qiddiya City fan zone">منطقة المشجعين لمدينة القدية</h3>
-          <div class="r" data-ar="إدارة التركيب في موقعين: الأول بارك والمملكة أرينا" data-en="Leading installation at two sites: Al-Awwal Park and Kingdom Arena">إدارة التركيب في موقعين: الأول بارك والمملكة أرينا</div>
-          <p data-ar="تركيب البوابات والجدران والألعاب التفاعلية ومنصات الاستقبال بهوية القدية الكاملة." data-en="Installing gates, walls, interactive games and reception counters in full Qiddiya branding.">تركيب البوابات والجدران والألعاب التفاعلية ومنصات الاستقبال بهوية القدية الكاملة.</p>
-        </div>
-        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/qiddiya.webp" style="--h:24px" width="126" height="160" alt="Qiddiya" loading="lazy"></span><span class="plg"><img src="assets/img/brands/kingdom-arena.webp" style="--h:24px" width="116" height="160" alt="Kingdom Arena" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/qiddiya-fan-zone/d05.webp" width="1400" height="654" loading="lazy" alt="Score-the-goal zone ready for opening"><figcaption><span data-ar="منطقة «سجّل هدفك» جاهزة للافتتاح" data-en="Score-the-goal zone ready for opening">منطقة «سجّل هدفك» جاهزة للافتتاح</span></figcaption></figure><figure><img src="assets/img/projects/qiddiya-fan-zone/build.webp" width="1000" height="562" loading="lazy" alt="Qiddiya City pavilion installation at Al-Awwal Park"></figure><figure><img src="assets/img/projects/qiddiya-fan-zone/e08.webp" width="562" height="1000" loading="lazy" alt="Cheer Your Way wall installation"></figure><figure><img src="assets/img/projects/qiddiya-fan-zone/night.webp" width="747" height="747" loading="lazy" alt="Qiddiya City pavilion lit at night"></figure></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="national-day-96">
-      <div class="pjhead"><span class="pjyr" data-ar="2026" data-en="2026">2026</span><span class="org">HIVE, AWJ</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="اليوم الوطني السعودي 96" data-en="Saudi National Day 96">اليوم الوطني السعودي 96</h3>
-          <div class="r" data-ar="مسؤول ثلاث مناطق في سوق الديرة" data-en="Responsible for three zones at Souq Al-Deira">مسؤول ثلاث مناطق في سوق الديرة</div>
-          <p data-ar="تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق." data-en="Execution and installation of all event requirements across three zones.">تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق.</p>
-        </div>
-        <div class="pjlogos"><span class="plg nd"><img src="assets/img/brands/national-day-96.webp" style="--h:22px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/national-day-96/stage.webp" width="1400" height="788" loading="lazy" alt="National Day stage at Al-Deira at night"><figcaption><span data-ar="مسرح اليوم الوطني في الديرة جاهز ليلاً" data-en="National Day stage at Al-Deira, ready at night">مسرح اليوم الوطني في الديرة جاهز ليلاً</span></figcaption></figure><figure><img src="assets/img/projects/national-day-96/rcrc-wall.webp" width="1000" height="750" loading="lazy" alt="National Day heritage exhibition wall"></figure><figure><img src="assets/img/projects/national-day-96/rcrc-desk.webp" width="1000" height="750" loading="lazy" alt="National Day registration desks"></figure><figure><img src="assets/img/projects/national-day-96/projection.webp" width="1000" height="1333" loading="lazy" alt="National Day projection on a landmark tower"></figure></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="riyadh-air">
-      <div class="pjhead"><span class="pjyr" data-ar="2026" data-en="2026">2026</span><span class="org">HIVE, AWJ</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="طيران الرياض: تفعيلات في المطار والمولات" data-en="Riyadh Air: airport and mall activations">طيران الرياض: تفعيلات في المطار والمولات</h3>
-          <div class="r" data-ar="تنفيذ وتركيب من الورشة حتى يوم الإطلاق" data-en="Execution and installation, from the workshop to launch day">تنفيذ وتركيب من الورشة حتى يوم الإطلاق</div>
-          <p data-ar="منصة السياحية بريميوم بمقاعد حقيقية، وركنا الرحلتين الافتتاحيتين إلى بانكوك وملقا في مطار الملك خالد الدولي، وتفعيل «سفير» مع موفي سينما." data-en="A Premium Economy showcase with real seats, inaugural-flight corners for Bangkok and Malaga at King Khalid International Airport, and the Sfeer activation with muvi Cinemas.">منصة السياحية بريميوم بمقاعد حقيقية، وركنا الرحلتين الافتتاحيتين إلى بانكوك وملقا في مطار الملك خالد الدولي، وتفعيل «سفير» مع موفي سينما.</p>
-        </div>
-        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/riyadh-air.webp" style="--h:20px" width="523" height="180" alt="Riyadh Air" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/exhibition-booths/d07.webp" width="855" height="1000" loading="lazy" alt="Sfeer activation by Riyadh Air"><figcaption><span data-ar="تفعيل «سفير» من طيران الرياض" data-en="Sfeer activation by Riyadh Air">تفعيل «سفير» من طيران الرياض</span></figcaption></figure><figure><img src="assets/img/projects/riyadh-air/premium-economy.webp" width="1000" height="1000" loading="lazy" alt="Premium Economy showcase from above"></figure><figure><img src="assets/img/projects/riyadh-air/bangkok.webp" width="747" height="747" loading="lazy" alt="Bangkok inaugural flight corner"></figure><figure><img src="assets/img/projects/riyadh-air/malaga.webp" width="900" height="900" loading="lazy" alt="Malaga inaugural flight corner"></figure></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="saudi-cup">
-      <div class="pjhead"><span class="pjyr" data-ar="2025 – 2026" data-en="2025 – 2026">2025 – 2026</span><span class="org">HIVE, AWJ</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="مهرجان كأس السعودية لسباق الخيل" data-en="Saudi Cup horse-racing festival">مهرجان كأس السعودية لسباق الخيل</h3>
-          <div class="r" data-ar="مسؤول التنفيذ والتركيب" data-en="Responsible for execution and installation">مسؤول التنفيذ والتركيب</div>
-          <p data-ar="تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد." data-en="Execution and installation of all branding, booths and realistic 3D installations.">تنفيذ وتركيب جميع أعمال الهوية البصرية والأجنحة والمجسمات الواقعية ثلاثية الأبعاد.</p>
-        </div>
-        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/saudi-cup.webp" style="--h:28px" width="283" height="240" alt="Saudi Cup" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/saudi-cup/d12.webp" width="1400" height="788" loading="lazy" alt="Saudi Cup 2026 stage"><figcaption><span data-ar="مسرح كأس السعودية 2026" data-en="Saudi Cup 2026 stage">مسرح كأس السعودية 2026</span></figcaption></figure><figure><img src="assets/img/projects/saudi-cup/e13.webp" width="1000" height="750" loading="lazy" alt="Saudi Cup entrance gate cladding"></figure><figure><img src="assets/img/projects/saudi-cup/e15.webp" width="1000" height="563" loading="lazy" alt="Riyadh Racing Season backdrop at the Jockey Club"></figure></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="founding-day">
-      <div class="pjhead"><span class="pjyr" data-ar="2025 – 2026" data-en="2025 – 2026">2025 – 2026</span><span class="org">HIVE, AWJ</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="يوم التأسيس السعودي" data-en="Saudi Founding Day">يوم التأسيس السعودي</h3>
-          <div class="r" data-ar="إشراف كامل على التنفيذ" data-en="Full execution supervision">إشراف كامل على التنفيذ</div>
-          <p data-ar="إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد." data-en="Supervised branding, booths, woodwork and 3D installations, following up suppliers to deliver on time.">إشراف على الهوية البصرية والأجنحة والأعمال الخشبية والمجسمات، ومتابعة الموردين للتسليم في الموعد.</p>
-        </div>
-        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/founding-day.webp" style="--h:22px" width="593" height="180" alt="Saudi Founding Day" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/founding-day/entrance.webp" width="1400" height="1050" loading="lazy" alt="Ministry of Commerce entrance in Founding Day branding"><figcaption><span data-ar="مدخل وزارة التجارة بهوية يوم التأسيس" data-en="Ministry of Commerce entrance in Founding Day branding">مدخل وزارة التجارة بهوية يوم التأسيس</span></figcaption></figure><figure><img src="assets/img/projects/founding-day/panels-2.webp" width="1000" height="750" loading="lazy" alt="Founding Day story panels"></figure><figure><img src="assets/img/projects/founding-day/panels-1.webp" width="1000" height="750" loading="lazy" alt="Founding Day panels on the ministry forecourt"></figure><figure><img src="assets/img/projects/founding-day/wall.webp" width="1000" height="750" loading="lazy" alt="Founding Day lobby wall"></figure></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="exhibition-booths">
-      <div class="pjhead"><span class="pjyr" data-ar="2025 – 2026" data-en="2025 – 2026">2025 – 2026</span><span class="org">HIVE, AWJ</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="أجنحة معارض لجهات كبرى" data-en="Exhibition booths for major clients">أجنحة معارض لجهات كبرى</h3>
-          <div class="r" data-ar="تنفيذ وإشراف" data-en="Execution and supervision">تنفيذ وإشراف</div>
-          <p data-ar="هيئة التأمين، التنفيذي، وزارة الحج والعمرة، دار البوصلة، ومشاريع في قطاع المطارات." data-en="The Insurance Authority, Tanfeethi, the Ministry of Hajj and Umrah, Compass House, and airport-sector projects.">هيئة التأمين، التنفيذي، وزارة الحج والعمرة، دار البوصلة، ومشاريع في قطاع المطارات.</p>
-        </div>
-        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/insurance-authority.webp" style="--h:22px" width="257" height="112" alt="Insurance Authority" loading="lazy"></span><span class="plg"><img src="assets/img/brands/tanfeethi.webp" style="--h:26px" width="224" height="161" alt="Altanfeethi" loading="lazy"></span><span class="plg"><img src="assets/img/brands/hajj-umrah.webp" style="--h:22px" width="531" height="180" alt="Ministry of Hajj and Umrah" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/exhibition-booths/compass-house.webp" width="1400" height="1050" loading="lazy" alt="Compass House ICOM booth during installation"><figcaption><span data-ar="جناح دار البوصلة لأيكوم أثناء التركيب" data-en="Compass House ICOM booth during installation">جناح دار البوصلة لأيكوم أثناء التركيب</span></figcaption></figure><figure><img src="assets/img/work/p18.webp" width="694" height="521" loading="lazy" alt="Tanfeethi booth"></figure><figure><img src="assets/img/projects/exhibition-booths/d09.webp" width="1000" height="663" loading="lazy" alt="RCRC HR Day interactive wall"></figure><figure><img src="assets/img/projects/exhibition-booths/e14.webp" width="467" height="1000" loading="lazy" alt="Riyadh Air counter finishing"></figure></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="book-fair-2023">
-      <div class="pjhead"><span class="pjyr" data-ar="2023" data-en="2023">2023</span><span class="org">Benchmark</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="معرض الرياض الدولي للكتاب 2023" data-en="Riyadh International Book Fair 2023">معرض الرياض الدولي للكتاب 2023</h3>
-          <div class="r" data-ar="استلام الموقع والتجهيز والتركيب" data-en="Site handover, preparation and installation">استلام الموقع والتجهيز والتركيب</div>
-          <p data-ar="تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة." data-en="Venue preparation, supplier mobilisation and installation to design, schedule and budget, including suspended-book installations on a tight deadline.">تجهيز الموقع وتحريك الموردين والتركيب وفق التصاميم والجدول والميزانية، وتركيب الكتب المعلّقة في مهلة ضيقة.</p>
-        </div>
-        <div class="pjlogos"><span class="plg"><img src="assets/img/brands/book-fair.webp" style="--h:20px" width="610" height="180" alt="Riyadh International Book Fair" loading="lazy"></span></div>
-        <div class="pjmedia"></div>
-      </div>
-    </article>
-    <article class="pj glass rv" data-project="benchmark-festivals">
-      <div class="pjhead"><span class="pjyr" data-ar="2022 – 2024" data-en="2022 – 2024">2022 – 2024</span><span class="org">Benchmark</span></div>
-      <div class="pjbody">
-        <div class="pjtext">
-          <h3 data-ar="مهرجانات ومعارض وحفلات" data-en="Festivals, exhibitions and concerts">مهرجانات ومعارض وحفلات</h3>
-          <div class="r" data-ar="مشتريات ولوجستيات وتجهيز مواقع" data-en="Procurement, logistics and venue preparation">مشتريات ولوجستيات وتجهيز مواقع</div>
-          <p data-ar="مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك." data-en="Al-Waleemah Festival, Riyadh Film Exhibition, Amateur Theatre Clubs Festival and Benchmark-produced concerts.">مهرجان الوليمة، معرض الرياض للأفلام، مهرجان أندية مسرح الهواة، وحفلات من إنتاج بنشمارك.</p>
-        </div>
-        <div class="pjlogos"></div>
-        <div class="pjmedia"><figure class="hero" style="aspect-ratio:1/1"><img src="assets/img/projects/benchmark-festivals/d13.webp" width="787" height="1400" loading="lazy" style="object-position:50% 30%" alt="At the Theatrical Amateur Clubs Festival 2024"></figure></div>
-      </div>
-    </article>
-  </div>
-</div></section>
-
-<section id="career"><div class="wrap cgrid">
- <div>
-  <div class="rv"><span class="kick">Career</span>
-  <h2 class="sec" data-ar="المسيرة المهنية" data-en="Career">المسيرة المهنية</h2></div>
-  <div class="tl">
-    <div class="ti now rv"><div class="yr" data-ar="2025 حتى الآن" data-en="2025 to present">2025 حتى الآن</div><h3><span data-ar="مدير مشروع" data-en="Project Manager">مدير مشروع</span> <span class="co">HIVE, AWJ Media Group</span></h3>
-      <p data-ar="إدارة تنفيذ مشاريع الفعاليات والمعارض في الموقع، من تخطيط الإنتاج والتصنيع والطباعة حتى التوريد والتركيب، وتنسيق الورش والفرق والموردين." data-en="Managing on-site delivery of event and exhibition projects, from production planning, fabrication and print to delivery and installation, coordinating workshops, crews and suppliers.">إدارة تنفيذ مشاريع الفعاليات والمعارض في الموقع، من تخطيط الإنتاج والتصنيع والطباعة حتى التوريد والتركيب، وتنسيق الورش والفرق والموردين.</p></div>
-    <div class="ti rv"><div class="yr">2022 – 2024</div><h3><span data-ar="أخصائي لوجستيات" data-en="Logistics Specialist">أخصائي لوجستيات</span> <span class="co">Benchmark Co.</span></h3>
-      <p data-ar="مشتريات ولوجستيات وتجهيز مواقع للمعارض والمهرجانات والحفلات، منها معرض الرياض الدولي للكتاب 2023." data-en="Procurement, logistics and venue preparation for exhibitions, festivals and concerts, including the Riyadh International Book Fair 2023.">مشتريات ولوجستيات وتجهيز مواقع للمعارض والمهرجانات والحفلات، منها معرض الرياض الدولي للكتاب 2023.</p></div>
-    <div class="ti rv"><div class="yr">2020 – 2022</div><h3><span data-ar="مدير عمليات" data-en="Operations Manager">مدير عمليات</span> <span class="co">OYO</span></h3>
-      <p data-ar="إدارة وثائق الحجوزات والعقود وعلاقات العملاء والجهات المعنية، ومتابعة أداء الخدمة وحل المشكلات وتحسين الإجراءات." data-en="Managed booking and contract documentation, customer feedback and stakeholder relationships, monitoring service performance and improving processes.">إدارة وثائق الحجوزات والعقود وعلاقات العملاء والجهات المعنية، ومتابعة أداء الخدمة وحل المشكلات وتحسين الإجراءات.</p></div>
-    <div class="ti rv"><div class="yr">2018 – 2020</div><h3><span data-ar="مدير عمليات ولوجستيات" data-en="Operations &amp; Logistics Manager">مدير عمليات ولوجستيات</span> <span class="co">Alamoudi Construction</span></h3>
-      <p data-ar="إدارة موردي مواد البناء والنقل والتوريد، وحل العوائق اللوجستية لدعم فرق المشاريع." data-en="Managed construction-material suppliers, transport and deliveries, resolving logistics constraints to support project teams.">إدارة موردي مواد البناء والنقل والتوريد، وحل العوائق اللوجستية لدعم فرق المشاريع.</p></div>
-    <div class="ti rv"><div class="yr">2015 – 2017</div><h3><span data-ar="مساعد مدير إنتاج" data-en="Production Assistant Manager">مساعد مدير إنتاج</span> <span class="co">Alharameen Factory</span></h3>
-      <p data-ar="تنسيق سير الإنتاج والمبيعات وفحوصات الجودة والتواصل مع العملاء." data-en="Coordinated production and sales workflows, quality checks and customer communication.">تنسيق سير الإنتاج والمبيعات وفحوصات الجودة والتواصل مع العملاء.</p></div>
-    <div class="ti rv"><div class="yr">2012 – 2015</div><h3><span data-ar="مشرف مشتريات" data-en="Procurement Supervisor">مشرف مشتريات</span> <span class="co">Nahhas Contracting</span></h3>
-      <p data-ar="التعاقد مع الموردين والتفاوض وتلبية متطلبات الشراء ومتابعة أداء الموردين." data-en="Handled supplier sourcing, negotiation, purchasing requirements and supplier performance follow-up.">التعاقد مع الموردين والتفاوض وتلبية متطلبات الشراء ومتابعة أداء الموردين.</p></div>
-    <div class="ti rv"><div class="yr">2010 – 2012</div><h3><span data-ar="مسؤول مبيعات خدمات الطباعة" data-en="Sales Executive, print services">مسؤول مبيعات خدمات الطباعة</span> <span class="co">Modern Extend</span></h3>
-      <p data-ar="بيع خدمات الطباعة وإدارة علاقات العملاء وإعداد تقارير المبيعات والتقارير المالية." data-en="Sold printing services, managed client relationships and prepared sales and financial reports.">بيع خدمات الطباعة وإدارة علاقات العملاء وإعداد تقارير المبيعات والتقارير المالية.</p></div>
-  </div>
- </div>
- <div class="rv">
-  <span class="kick">Skills</span>
-  <h2 class="sec" data-ar="ما أقدمه لفريقكم" data-en="What I bring to your team">ما أقدمه لفريقكم</h2>
-  <div class="skills">
-    <span data-ar="إدارة تنفيذ الفعاليات والمعارض" data-en="Event &amp; exhibition delivery">إدارة تنفيذ الفعاليات والمعارض</span>
-    <span data-ar="تصنيع وتركيب الأجنحة" data-en="Booth fabrication &amp; installation">تصنيع وتركيب الأجنحة</span>
-    <span data-ar="هوية الموقع واللافتات" data-en="Venue branding &amp; signage">هوية الموقع واللافتات</span>
-    <span data-ar="أعمال خشبية ومجسمات 3D" data-en="Woodwork &amp; 3D installations">أعمال خشبية ومجسمات 3D</span>
-    <span data-ar="مشتريات وتفاوض مع الموردين" data-en="Procurement &amp; supplier negotiation">مشتريات وتفاوض مع الموردين</span>
-    <span data-ar="عروض فنية ومالية للمناقصات" data-en="Technical &amp; financial tender proposals">عروض فنية ومالية للمناقصات</span>
-    <span data-ar="جاهزية الموقع والتسليم" data-en="Site readiness &amp; handover">جاهزية الموقع والتسليم</span>
-    <span data-ar="ضبط الجدول والميزانية" data-en="Schedule &amp; budget control">ضبط الجدول والميزانية</span>
-    <span data-ar="قيادة فرق حتى 30 فرداً" data-en="Leading crews of up to 30">قيادة فرق حتى 30 فرداً</span>
-    <span data-ar="عربي وإنجليزي" data-en="Arabic &amp; English">عربي وإنجليزي</span>
-    <span data-ar="إقامة قابلة للنقل" data-en="Transferable Iqama">إقامة قابلة للنقل</span>
-  </div>
- </div>
-</div></section>
-
-<section id="aitools"><div class="wrap">
-  <div class="rv"><span class="kick">AI &amp; Tools</span>
-  <h2 class="sec" data-ar="الذكاء الاصطناعي في شغلي اليومي" data-en="AI in my day-to-day work">الذكاء الاصطناعي في شغلي اليومي</h2>
-  <p class="sub" data-ar="أستخدم الذكاء الاصطناعي كشريك إنتاج يومي، يسرّع التصميم والكميات والعروض ويقلّل الأخطاء قبل الموقع." data-en="I use AI as a daily production partner that speeds up design, quantities and proposals and cuts errors before site.">أستخدم الذكاء الاصطناعي كشريك إنتاج يومي، يسرّع التصميم والكميات والعروض ويقلّل الأخطاء قبل الموقع.</p></div>
-  <div class="aigrid">
-    <article class="ai glass lift rv"><span class="num">01</span>
-      <h3 data-ar="تصميم ومرئيات بالذكاء الاصطناعي" data-en="AI design &amp; visualization">تصميم ومرئيات بالذكاء الاصطناعي</h3>
-      <p data-ar="مفاهيم أجنحة وتصاميم بصرية سريعة للعروض قبل التنفيذ، وتطوير التصميم على عدة جولات حتى يصير جاهزاً للتصنيع." data-en="Fast booth concepts and visuals for proposals before build, refined over several rounds until ready for fabrication.">مفاهيم أجنحة وتصاميم بصرية سريعة للعروض قبل التنفيذ، وتطوير التصميم على عدة جولات حتى يصير جاهزاً للتصنيع.</p>
-      <div class="aitags"><span>Claude</span><span>Figma</span><span>Canva</span><span>Higgsfield</span></div></article>
-    <article class="ai glass lift rv"><span class="num">02</span>
-      <h3 data-ar="أدوات بنيتها للعمل" data-en="Tools I built for the job">أدوات بنيتها للعمل</h3>
-      <p data-ar="برنامج BoothForge AI لتصميم الأجنحة (قيد التطوير)، ومولّد جداول كميات BOQ معتمد داخلياً في HIVE، ونظام تقارير ميدانية بالعربي مع Excel وGoogle Sheets، وربط مصمم الأجنحة مع AutoCAD عبر Python." data-en="BoothForge AI booth design program (in development), a BOQ generator approved internally at HIVE, an Arabic field reporting system with Excel and Google Sheets, and a Booth Designer to AutoCAD link built in Python.">برنامج BoothForge AI لتصميم الأجنحة (قيد التطوير)، ومولّد جداول كميات BOQ معتمد داخلياً في HIVE، ونظام تقارير ميدانية بالعربي مع Excel وGoogle Sheets، وربط مصمم الأجنحة مع AutoCAD عبر Python.</p>
-      <div class="aitags"><span>Claude Code</span><span>Python</span><span>AutoCAD</span><span>Apps Script</span></div></article>
-    <article class="ai glass lift rv"><span class="num">03</span>
-      <h3 data-ar="عروض ومستندات احترافية" data-en="Proposals &amp; documents">عروض ومستندات احترافية</h3>
-      <p data-ar="عروض أسعار وعروض تقديمية ومستندات عربية بقوالب الهوية، أجهّزها بالذكاء الاصطناعي وأراجعها قبل الإرسال." data-en="Quotations, presentations and Arabic documents on brand templates, prepared with AI and reviewed before sending.">عروض أسعار وعروض تقديمية ومستندات عربية بقوالب الهوية، أجهّزها بالذكاء الاصطناعي وأراجعها قبل الإرسال.</p>
-      <div class="aitags"><span>Claude</span><span>Gamma</span><span>Google Workspace</span></div></article>
-    <article class="ai glass lift rv"><span class="num">04</span>
-      <h3 data-ar="مواقع وأتمتة" data-en="Web &amp; automation">مواقع وأتمتة</h3>
-      <p data-ar="أبني وأنشر أدواتي ومواقعي بنفسي، منها هذا الموقع وتطبيق مصاريف لإدارة المصروفات، وأتابع المشاريع على Monday.com." data-en="I build and deploy my own tools and sites, including this site and a personal expenses web app, and track projects on Monday.com.">أبني وأنشر أدواتي ومواقعي بنفسي، منها هذا الموقع وتطبيق مصاريف لإدارة المصروفات، وأتابع المشاريع على Monday.com.</p>
-      <div class="aitags"><span>GitHub</span><span>Vercel</span><span>Netlify</span><span>Monday.com</span></div></article>
-  </div>
-  <div class="toolsbar rv">
-    <h3 data-ar="أدوات أستخدمها" data-en="Tools I use">أدوات أستخدمها</h3>
-    <div class="marq" style="--dur:40s"><div class="mtrack">
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><b>Claude</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><b>Claude Code</b></span>
-      <span class="tlp"><i class="lm" style="--c:#10A37F" aria-hidden="true">AI</i><b>ChatGPT</b></span>
-      <span class="tlp"><i class="lm" style="--c:#00C4CC" aria-hidden="true">C</i><b>Canva</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F24E1E" d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg><b>Figma</b></span>
-      <span class="tlp"><i class="lm" style="--c:#7C5CFC" aria-hidden="true">G</i><b>Gamma</b></span>
-      <span class="tlp"><i class="lm" style="--c:#8DBA0F" aria-hidden="true">H</i><b>Higgsfield</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4EAD2" d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/></svg><b>ElevenLabs</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></svg><b>Google Workspace</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg><b>Apps Script</b></span>
-      <span class="tlp"><i class="lm" style="--c:#FF3D57" aria-hidden="true">m</i><b>Monday.com</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E51050" d="M3.8672 1.0527v.0157L0 3.3848v17.914l3.8965-2.332h18.3398V2.3301c0-.702-.5773-1.2774-1.2793-1.2774H3.8672zm7.5058 4.0098h3.3008l2.9844 9.9512h-2.5879l-.5683-2.1895h-2.9844l-.5703 2.1621h-2.416l2.8417-9.9238zm11.8633.0273v14.877H4.172l-2.0684 1.2383v.4648c0 .702.5793 1.2774 1.2813 1.2774H24V5.0898h-.7637zM12.9668 6.6816l-.9941 4.3243h2.0468l-1.0527-4.3243z"/></svg><b>AutoCAD</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4B8BBE" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><b>Python</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4EAD2" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><b>GitHub</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F4EAD2" d="m12 1.608 12 20.784H0Z"/></svg><b>Vercel</b></span>
-      <span class="tlp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#32E6E2" d="m9.793 12.405 10.299 3.13c.347.106.561.053.775-.161l2.943-2.916a.616.616 0 0 0 0-.91l-2.943-2.915c-.214-.214-.428-.268-.776-.161l-10.298 3.13c-.428.133-.428.668 0 .802m-1.846 1.391L7.92 19.36c0 .562.107.855.374 1.123l3.29 3.316c.268.268.589.268.83 0l2.835-2.835c.268-.267.268-.562 0-.83l-6.607-6.606c-.294-.295-.695-.134-.695.267m0-3.585c-.027.402.401.562.696.268l6.607-6.607c.267-.268.267-.589 0-.83L12.415.18c-.24-.24-.562-.24-.83 0l-3.29 3.317c-.267.267-.374.481-.374.83zm-4.092 5.03c-.268.268-.562.268-.83 0L.19 12.405c-.267-.24-.267-.562 0-.83L3.025 8.74c.268-.267.562-.267.83 0l2.835 2.835c.267.268.267.589 0 .83z"/></svg><b>Netlify</b></span>
-    </div></div>
-    <p class="train" data-ar="دورات 2025: أدوات الذكاء الاصطناعي لأتمتة الأعمال (20 ساعة)، والتحضير لشهادة PMP (35 ساعة)" data-en="2025 training: AI Tools for Business Automation (20 hours) and PMP preparation (35 hours)">دورات 2025: أدوات الذكاء الاصطناعي لأتمتة الأعمال (20 ساعة)، والتحضير لشهادة PMP (35 ساعة)</p>
-  </div>
-</div></section>
-
-<section id="ai"><div class="wrap">
-  <div class="bf glass rv">
-    <span class="kick">AI Tool</span>
-    <h2 class="sec" data-ar="BoothForge AI، أداة أطوّرها لتسريع التصميم والكميات" data-en="BoothForge AI, a tool I am building to speed up design and quantities">BoothForge AI، أداة أطوّرها لتسريع التصميم والكميات</h2>
-    <p class="sub" data-ar="من أبعاد الجناح ومتطلباته إلى خيارات تصميم واقعية، ثم نموذج واحد تُشتق منه المخططات وجدول الكميات." data-en="From booth size and requirements to realistic design options, then one model that produces the drawings and the bill of quantities.">من أبعاد الجناح ومتطلباته إلى خيارات تصميم واقعية، ثم نموذج واحد تُشتق منه المخططات وجدول الكميات.</p>
-    <div class="note"><span>✦</span><span data-ar="الصور هنا مولّدة بالبرنامج، وليست مشاريع منفّذة" data-en="These images are generated by the tool, not delivered projects">الصور هنا مولّدة بالبرنامج، وليست مشاريع منفّذة</span></div>
-    <div class="bfrow">
-      <figure><img src="assets/img/bf-hex-canopy.webp" width="1280" height="852" loading="lazy" alt="BoothForge concept, hex canopy"><figcaption>BoothForge concept</figcaption></figure>
-      <figure><img src="assets/img/bf-studio.webp" width="1080" height="585" loading="lazy" alt="BoothForge design studio"><figcaption>BoothForge studio</figcaption></figure>
-      <figure><img src="assets/img/bf-central-tower.webp" width="1280" height="852" loading="lazy" alt="BoothForge concept, central tower"><figcaption>BoothForge concept</figcaption></figure>
-    </div>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <div class="cta glass ring rv"><div class="spin" aria-hidden="true"></div>
-    <span class="kick">Contact</span>
-    <h2><span class="gtext" data-ar="جاهز لفريقكم أو لمشروعكم القادم" data-en="Ready for your team or your next project">جاهز لفريقكم أو لمشروعكم القادم</span></h2>
-    <p data-ar="أبحث عن دور مدير مشروع فعاليات ومعارض في الرياض أو جدة، ومنفتح على التعاون في مشاريع مستقلة مختارة، ويسعدني التواصل في أي وقت" data-en="I am looking for an events and exhibitions project manager role in Riyadh or Jeddah, I am open to select freelance collaborations, and I am happy to talk any time">أبحث عن دور مدير مشروع فعاليات ومعارض في الرياض أو جدة، ومنفتح على التعاون في مشاريع مستقلة مختارة، ويسعدني التواصل في أي وقت</p>
-    <div class="ctas">
-      <a class="btn gold" href="cv/Mohammed-Jameel-Jubukjee-CV-Arabic.pdf" download data-cv><span data-ar="حمّل السيرة الذاتية" data-en="Download my CV">حمّل السيرة الذاتية</span></a>
-      <a class="btn wa" href="https://wa.me/966544222846" target="_blank" rel="noopener"><span data-ar="واتساب" data-en="WhatsApp">واتساب</span> <span class="en" dir="ltr">+966 54 422 2846</span></a>
-      <a class="btn ghost" href="mailto:jameel_89@hotmail.com"><span class="en">jameel_89@hotmail.com</span></a>
-    </div>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/jameel-jubokjy-8b150ab6" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/jameel.exhibitions/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@JameelExhibitions" target="_blank" rel="noopener">YouTube</a>
-      <a href="cv/Mohammed-Jameel-Jubukjee-CV-English.pdf" download>English CV</a>
-    </div>
-  </div>
-</div></section>
-</main>
-
-<footer><div class="wrap"><span data-ar="© محمد جميل جبقجي، مدير مشاريع فعاليات ومعارض" data-en="© Mohammed Jameel Jubukjee, Events &amp; Exhibitions Project Manager">© محمد جميل جبقجي، مدير مشاريع فعاليات ومعارض</span></div></footer>
-
-<div class="dock" id="dock">
-  <a class="btn gold" href="cv/Mohammed-Jameel-Jubukjee-CV-Arabic.pdf" download data-cv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span data-ar="حمّل السيرة" data-en="Get my CV">حمّل السيرة</span></a>
-  <a class="btn wa" href="https://wa.me/966544222846" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
-</div>
-
-<script>
-document.documentElement.classList.add('js');
-var LANG='ar',CV={ar:'cv/Mohammed-Jameel-Jubukjee-CV-Arabic.pdf',en:'cv/Mohammed-Jameel-Jubukjee-CV-English.pdf'};
-function setLang(l){
-  LANG=l;var h=document.documentElement;h.lang=l;h.dir=(l==='ar'?'rtl':'ltr');
-  document.querySelectorAll('[data-ar]').forEach(function(el){var v=el.getAttribute('data-'+l);if(v!==null)el.textContent=v;});
-  document.querySelectorAll('[data-cv]').forEach(function(a){a.setAttribute('href',CV[l]);});
-  document.getElementById('langAr').classList.toggle('on',l==='ar');document.getElementById('langEn').classList.toggle('on',l==='en');
-  document.title=l==='ar'?'محمد جميل جبقجي | مدير مشاريع فعاليات ومعارض':'Mohammed Jameel Jubukjee | Events & Exhibitions Project Manager';
-  try{localStorage.setItem('lang',l)}catch(e){}
-}
-(function(){var s=null;try{s=localStorage.getItem('lang')}catch(e){}if(location.hash==='#en')s='en';if(s==='en')setLang('en');})();
-var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-
-/* logo strips: fill to width, duplicate, animate unless reduced motion */
-(function(){if(reduce)return;[].forEach.call(document.querySelectorAll('.marq'),function(m){var t=m.querySelector('.mtrack');m.classList.add('on');
-  var base=[].slice.call(t.children);function cl(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');var im=d.querySelector('img');if(im)im.alt='';t.appendChild(d);}
-  var w=t.scrollWidth||1,k=Math.max(0,Math.ceil((Math.max(m.clientWidth,1600))/w)-1);for(var i=0;i<k;i++)base.forEach(cl);
-  [].slice.call(t.children).forEach(cl);});})();
-/* projects timeline: line fills and dots light up as you scroll */
-[['.ptl','.pj',32,10],['.tl','.ti',17,6]].forEach(function(c){var t=document.querySelector(c[0]);if(!t)return;var items=[].slice.call(t.querySelectorAll(c[1])),busy=false;
-  function upd(){busy=false;var vh=window.innerHeight||document.documentElement.clientHeight,mark=vh*0.55,r=t.getBoundingClientRect();
-    var p=(mark-r.top-c[3])/Math.max(r.height-2*c[3],1);p=p<0?0:p>1?1:p;t.style.setProperty('--p',p.toFixed(4));
-    var cur=-1;items.forEach(function(el,i){var y=el.getBoundingClientRect().top+c[2];var on=y<=mark;el.classList.toggle('lit',on);if(on)cur=i;});
-    items.forEach(function(el,i){el.classList.toggle('cur',i===cur);});}
-  function req(){if(!busy){busy=true;requestAnimationFrame(upd);}}
-  upd();t.classList.add('on');addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('orientationchange',req);});
-
-/* nav, progress bar, dock */
-(function(){var nav=document.getElementById('nav'),bar=document.getElementById('progress'),dock=document.getElementById('dock'),ct=document.getElementById('contact');
-  function f(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>10);
-    bar.style.transform='scaleX('+(h>0?y/h:0)+')';dock.classList.toggle('hide',ct.getBoundingClientRect().top<innerHeight*.75);}
-  var bz=false;function q(){if(!bz){bz=true;requestAnimationFrame(function(){bz=false;f();});}}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('orientationchange',q);addEventListener('load',f);f();})();
-
-/* scroll reveal with a failsafe so nothing stays dim */
-(function(){var els=[].slice.call(document.querySelectorAll('.rv'));function all(){els.forEach(function(e){e.classList.add('in')})}
-  if(reduce||!('IntersectionObserver' in window)){all();return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
-  els.forEach(function(e){io.observe(e)});setTimeout(all,4500);
-  document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){d.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})})});})();
-
-/* count-up */
-(function(){if(reduce||!('IntersectionObserver' in window))return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
-    var el=e.target,to=+el.getAttribute('data-to'),t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);})},{threshold:.5});
-  document.querySelectorAll('.count').forEach(function(c){io.observe(c)});})();
-
-/* cursor glow on desktop */
-(function(){if(reduce||!matchMedia('(pointer:fine)').matches)return;var g=document.getElementById('glow');
-  addEventListener('pointermove',function(e){g.style.opacity=1;g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';},{passive:true});})();
-
-/* event clips: load and play only while on screen */
-(function(){var vs=[].slice.call(document.querySelectorAll('.evv video'));if(!vs.length)return;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function load(v){if(!v.getAttribute('src'))v.src=v.getAttribute('data-src');}
-  if(still||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true;load(v);});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
-    if(e.isIntersecting){load(v);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else if(!v.paused){v.pause();}});},{rootMargin:'120px 0px',threshold:.25});
-  vs.forEach(function(v){io.observe(v)});})();
-
-/* videos load only on tap */
-document.querySelectorAll('.vcard').forEach(function(card){card.querySelector('.play').addEventListener('click',function(){
-  var v=document.createElement('video');v.src=card.getAttribute('data-src');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
-  var p=card.querySelector('img.poster');if(p)v.poster=p.src;card.innerHTML='';card.appendChild(v);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});});});
-
-/* lightbox */
-(function(){var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-  lb.innerHTML='<button class="x" type="button" aria-label="Close">×</button><button class="nv p" type="button" aria-label="Previous">‹</button><button class="nv n" type="button" aria-label="Next">›</button><img alt=""><div class="cap"></div>';
-  document.body.appendChild(lb);var im=lb.querySelector('img'),cap=lb.querySelector('.cap'),list=[],i=0;
-  function show(k){i=(k+list.length)%list.length;var f=list[i],s=f.querySelector('img');im.src=s.src;im.alt=s.alt;var c=f.querySelector('figcaption span')||f.querySelector('figcaption');cap.textContent=c?c.textContent.trim():'';}
-  function open(f,g){list=g;show(g.indexOf(f));lb.classList.add('open');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus();}
-  function close(){lb.classList.remove('open');document.documentElement.style.overflow='';}
-  function bind(sel){bindList([].slice.call(document.querySelectorAll(sel)))}
-  function bindList(g){g.forEach(function(f){f.tabIndex=0;f.setAttribute('role','button');
-    f.addEventListener('click',function(){open(f,g)});f.addEventListener('keydown',function(e){if(e.key==='Enter'){open(f,g)}});});}
-  bind('#work .gi');bind('#events .ev.ph');bind('.bfrow figure');[].forEach.call(document.querySelectorAll('.jsteps'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});[].forEach.call(document.querySelectorAll('.pjmedia'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});
-  lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.n').onclick=function(e){e.stopPropagation();show(i+1)};
-  lb.addEventListener('click',function(e){if(e.target===lb)close()});
-  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
-  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>45)show(i+(d<0?1:-1));},{passive:true});})();
-</script>
-<script>
-/* visitor counter: Vercel Web Analytics, only on the vercel.app link */
-if(/\.vercel\.app$/.test(location.hostname)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);}
-</script>
-</body>
-</html>
