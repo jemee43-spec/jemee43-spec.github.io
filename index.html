@@ -157,28 +157,33 @@ h1{font-size:clamp(32px,7.4vw,62px);line-height:1.15;font-weight:700}
   .show{max-height:640px}
 }
 
-/* brand logos */
-.trust{margin-top:34px;padding-top:6px}
-.lgroup+.lgroup{margin-top:26px}
-.lgroup h3{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14.5px;font-weight:700;color:var(--gold2);text-align:center;margin-bottom:12px}
-.lgroup h3:before,.lgroup h3:after{content:"";height:1px;width:38px;background:linear-gradient(90deg,transparent,rgba(232,192,92,.7))}
+/* brand logos: two moving strips */
+.trust{margin-top:30px;padding-top:4px}
+.lgroup+.lgroup{margin-top:18px}
+.lgroup h3{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13.5px;font-weight:700;color:var(--gold2);text-align:center;margin-bottom:10px}
+.lgroup h3:before,.lgroup h3:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,rgba(232,192,92,.7))}
 .lgroup h3:after{transform:scaleX(-1)}
-.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.lgrid.emp{grid-template-columns:repeat(3,1fr)}
-.lt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:92px;padding:12px 14px;border-radius:18px;overflow:hidden;
+.marq{direction:ltr;overflow:hidden;padding:6px 0}
+.mtrack{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.marq.on{-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq.on .mtrack{flex-wrap:nowrap;width:max-content;justify-content:flex-start;animation:marq var(--dur,38s) linear infinite}
+.marq.on.rev .mtrack{animation-direction:reverse}
+.marq.on:hover .mtrack{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(calc(-50% - 5px))}}
+.lt{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;min-width:96px;padding:8px 16px;border-radius:14px;overflow:hidden;
   background:linear-gradient(160deg,#ffffff 0%,#fbf7ee 60%,#f1e8d3 100%);
-  box-shadow:0 0 0 1px rgba(255,217,119,.45),0 16px 30px -18px rgba(0,0,0,.95),inset 0 1px 0 #fff;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+  box-shadow:0 0 0 1px rgba(255,217,119,.45),0 12px 22px -16px rgba(0,0,0,.95),inset 0 1px 0 #fff;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .lt:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s;pointer-events:none}
-.lt:hover,.js .lt.rv.in:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,217,119,.95),0 0 36px -6px rgba(255,200,90,.6),0 20px 34px -18px rgba(0,0,0,.95)}
+.lt:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,217,119,.95),0 0 28px -6px rgba(255,200,90,.6),0 14px 24px -16px rgba(0,0,0,.95)}
 .lt:hover:after{transform:translateX(120%)}
-.lt img{display:block;max-height:var(--h,50px);max-width:100%;width:auto;height:auto;object-fit:contain}
-.lt.dark{background:radial-gradient(120% 120% at 50% 0%,#18201a 0%,#070807 70%);box-shadow:0 0 0 1px rgba(84,245,66,.55),0 0 34px -10px rgba(84,245,66,.55)}
-.lt.dark:hover{box-shadow:0 0 0 1px rgba(84,245,66,.95),0 0 44px -6px rgba(84,245,66,.6)}
+.lt img{display:block;height:var(--h,30px);width:auto;max-width:none}
+.lt.dark{background:radial-gradient(120% 120% at 50% 0%,#18201a 0%,#070807 70%);box-shadow:0 0 0 1px rgba(84,245,66,.55),0 0 24px -10px rgba(84,245,66,.55)}
 .lt.dark:after{background:linear-gradient(115deg,transparent 35%,rgba(84,245,66,.18) 50%,transparent 65%)}
-.lt .cap{font:700 9.5px/1.2 var(--latin);letter-spacing:.14em;color:#9be98f}
-.alsochips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-.alsochips span{font-size:13px;color:var(--mut);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,225,150,.04)}
-@media(min-width:760px){.lgrid{grid-template-columns:repeat(6,1fr);gap:14px}.lgrid.emp{grid-template-columns:repeat(3,minmax(0,230px));justify-content:center}.lt{height:104px}}
+.lt.nd{background:#022529;padding:6px 10px;box-shadow:0 0 0 1px rgba(40,190,110,.55),0 12px 22px -16px rgba(0,0,0,.95)}
+.lt .cap{font:700 8px/1.2 var(--latin);letter-spacing:.14em;color:#9be98f}
+.lt .nm{font:800 13px/1.15 var(--latin);color:#1e2230;text-align:center;letter-spacing:.01em;white-space:nowrap}
+.lt .nm small{display:block;font:600 9.5px/1.3 var(--latin);color:#8a7a52;letter-spacing:.08em;text-transform:uppercase}
+@media(min-width:760px){.lt{height:68px;padding:10px 20px}.lgroup+.lgroup{margin-top:22px}}
 
 /* real work gallery */
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px;grid-auto-flow:dense}
@@ -345,30 +350,34 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
  <div class="trust">
   <div class="lgroup">
    <h3 data-ar="جهات عملت لديها" data-en="Companies I worked for">جهات عملت لديها</h3>
-   <div class="lgrid emp">
-    <div class="lt dark rv"><img src="assets/img/brands/hive.webp" style="--h:36px" width="371" height="117" alt="HIVE"><span class="cap">AWJ MEDIA GROUP</span></div>
-    <div class="lt rv"><img src="assets/img/brands/benchmark.webp" style="--h:26px" width="1355" height="180" alt="Benchmark"></div>
-    <div class="lt rv"><img src="assets/img/brands/oyo.webp" style="--h:34px" width="515" height="180" alt="OYO"></div>
-   </div>
-   <div class="alsochips">
-    <span>Alamoudi Construction</span><span>Alharameen Factory</span><span>Nahhas Contracting</span><span>Modern Extend</span>
-   </div>
+   <div class="marq" style="--dur:34s"><div class="mtrack">
+    <div class="lt dark"><img src="assets/img/brands/hive.webp" style="--h:24px" width="371" height="117" alt="HIVE"><span class="cap">AWJ MEDIA GROUP</span></div>
+    <div class="lt"><img src="assets/img/brands/benchmark.webp" style="--h:20px" width="1355" height="180" alt="Benchmark" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/oyo.webp" style="--h:24px" width="515" height="180" alt="OYO" loading="lazy"></div>
+    <div class="lt"><span class="nm">Alamoudi<small>Construction</small></span></div>
+    <div class="lt"><span class="nm">Alharameen<small>Factory</small></span></div>
+    <div class="lt"><span class="nm">Nahhas<small>Contracting</small></span></div>
+    <div class="lt"><span class="nm">Modern Extend<small>Printing</small></span></div>
+   </div></div>
   </div>
   <div class="lgroup">
    <h3 data-ar="جهات ومشاريع نفّذت لها أعمالاً" data-en="Clients and projects I delivered for">جهات ومشاريع نفّذت لها أعمالاً</h3>
-   <div class="lgrid">
-    <div class="lt rv"><img src="assets/img/brands/saudi-cup.webp" style="--h:66px" width="283" height="240" alt="Saudi Cup"></div>
-    <div class="lt rv"><img src="assets/img/brands/riyadh-air.webp" style="--h:48px" width="523" height="180" alt="Riyadh Air"></div>
-    <div class="lt rv"><img src="assets/img/brands/founding-day.webp" style="--h:46px" width="593" height="180" alt="Saudi Founding Day"></div>
-    <div class="lt rv"><img src="assets/img/brands/hajj-umrah.webp" style="--h:50px" width="531" height="180" alt="Ministry of Hajj and Umrah"></div>
-    <div class="lt rv"><img src="assets/img/brands/insurance-authority.webp" style="--h:48px" width="257" height="112" alt="Insurance Authority"></div>
-    <div class="lt rv"><img src="assets/img/brands/book-fair.webp" style="--h:46px" width="610" height="180" alt="Riyadh International Book Fair"></div>
-   </div>
+   <div class="marq rev" style="--dur:44s"><div class="mtrack">
+    <div class="lt"><img src="assets/img/brands/saudi-cup.webp" style="--h:44px" width="283" height="240" alt="Saudi Cup" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/riyadh-air.webp" style="--h:32px" width="523" height="180" alt="Riyadh Air" loading="lazy"></div>
+    <div class="lt nd"><img src="assets/img/brands/national-day-96.webp" style="--h:40px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/founding-day.webp" style="--h:32px" width="593" height="180" alt="Saudi Founding Day" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/qiddiya.webp" style="--h:44px" width="126" height="160" alt="Qiddiya" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/hajj-umrah.webp" style="--h:34px" width="531" height="180" alt="Ministry of Hajj and Umrah" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/kingdom-arena.webp" style="--h:44px" width="116" height="160" alt="Kingdom Arena" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/insurance-authority.webp" style="--h:32px" width="257" height="112" alt="Insurance Authority" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/tanfeethi.webp" style="--h:40px" width="224" height="161" alt="Altanfeethi" loading="lazy"></div>
+    <div class="lt"><img src="assets/img/brands/book-fair.webp" style="--h:30px" width="610" height="180" alt="Riyadh International Book Fair" loading="lazy"></div>
+   </div></div>
    <div class="alsochips">
-    <span data-ar="اليوم الوطني 96، سوق الديرة" data-en="Saudi National Day 96, Souq Al-Deira">اليوم الوطني 96، سوق الديرة</span>
-    <span data-ar="التنفيذي" data-en="Tanfeethi">التنفيذي</span>
     <span data-ar="مهرجان الوليمة" data-en="Al-Waleemah Festival">مهرجان الوليمة</span>
     <span data-ar="معرض الرياض للأفلام" data-en="Riyadh Film Exhibition">معرض الرياض للأفلام</span>
+    <span data-ar="مهرجان أندية مسرح الهواة" data-en="Amateur Theatre Clubs Festival">مهرجان أندية مسرح الهواة</span>
     <span data-ar="مشاريع قطاع المطارات" data-en="Airport-sector projects">مشاريع قطاع المطارات</span>
    </div>
   </div>
@@ -545,6 +554,11 @@ function setLang(l){
 var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 
+/* logo strips: fill to width, duplicate, animate unless reduced motion */
+(function(){if(reduce)return;[].forEach.call(document.querySelectorAll('.marq'),function(m){var t=m.querySelector('.mtrack');m.classList.add('on');
+  var base=[].slice.call(t.children);function cl(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');var im=d.querySelector('img');if(im)im.alt='';t.appendChild(d);}
+  var w=t.scrollWidth||1,k=Math.max(0,Math.ceil((Math.max(m.clientWidth,1600))/w)-1);for(var i=0;i<k;i++)base.forEach(cl);
+  [].slice.call(t.children).forEach(cl);});})();
 /* nav, progress bar, dock */
 (function(){var nav=document.getElementById('nav'),bar=document.getElementById('progress'),dock=document.getElementById('dock'),ct=document.getElementById('contact');
   function f(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>10);
