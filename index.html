@@ -241,6 +241,7 @@ details.more:not([open])>summary .c{display:none}
 .play small{color:var(--champ);font:700 12.5px var(--latin)}
 @media(min-width:760px){.vids{grid-template-columns:1fr 1fr}.vcard{aspect-ratio:4/5}}
 
+.evclips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.evclips .ev video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}@media(min-width:900px){.evclips{gap:14px;max-width:860px;margin:18px auto 0}}
 /* at events */
 .evhero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
 .evhero .lead{grid-column:1/-1;aspect-ratio:1600/1064}
@@ -532,7 +533,7 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
 <section id="journey"><div class="wrap">
   <div class="rv"><span class="kick">Design to Delivery</span>
   <h2 class="sec" data-ar="من التصميم إلى التسليم" data-en="From design to delivery">من التصميم إلى التسليم</h2>
-  <p class="sub" data-ar="أتابع كل مشروع من التصميم المعتمد إلى التصنيع في الورشة حتى يوم التسليم في الموقع. هذه خمسة أمثلة بالصور." data-en="I follow every project from the approved design to workshop fabrication and on to handover on site. Here are five examples in pictures.">أتابع كل مشروع من التصميم المعتمد إلى التصنيع في الورشة حتى يوم التسليم في الموقع. هذه خمسة أمثلة بالصور.</p></div>
+  <p class="sub" data-ar="أتابع كل مشروع من التصميم المعتمد إلى التصنيع في الورشة حتى يوم التسليم في الموقع. هذه ستة أمثلة بالصور." data-en="I follow every project from the approved design to workshop fabrication and on to handover on site. Here are six examples in pictures.">أتابع كل مشروع من التصميم المعتمد إلى التصنيع في الورشة حتى يوم التسليم في الموقع. هذه ستة أمثلة بالصور.</p></div>
   <div class="jgrid">
     <article class="jcard glass rv">
       <h3 data-ar="طيران الرياض: منصة السياحية بريميوم" data-en="Riyadh Air: Premium Economy showcase">طيران الرياض: منصة السياحية بريميوم</h3><span class="jmeta" data-ar="HIVE، 2026" data-en="HIVE, 2026">HIVE، 2026</span>
@@ -554,6 +555,10 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
       <h3 data-ar="يوم التأسيس: منصة الإلقاء" data-en="Founding Day: speaker podium">يوم التأسيس: منصة الإلقاء</h3><span class="jmeta" data-ar="HIVE" data-en="HIVE">HIVE</span>
       <div class="jsteps"><figure class="jst"><img src="assets/img/projects/journey/podium-1.webp" width="900" height="900" loading="lazy" alt="Founding Day podium design"><figcaption><b>01</b><span data-ar="التصميم" data-en="Design">التصميم</span></figcaption></figure><figure class="jst"><img src="assets/img/projects/journey/podium-2.webp" width="900" height="900" loading="lazy" alt="Founding Day podium frame in the workshop"><figcaption><b>02</b><span data-ar="الهيكل في الورشة" data-en="Frame in the workshop">الهيكل في الورشة</span></figcaption></figure><figure class="jst"><img src="assets/img/projects/journey/podium-3.webp" width="900" height="900" loading="lazy" alt="Founding Day podium before final finish"><figcaption><b>03</b><span data-ar="قبل التشطيب النهائي" data-en="Before final finish">قبل التشطيب النهائي</span></figcaption></figure></div>
     </article>
+    <article class="jcard glass rv">
+      <h3 data-ar="محاصيل: جناح معرض" data-en="Mahasil: exhibition booth">محاصيل: جناح معرض</h3><span class="jmeta" data-ar="HIVE" data-en="HIVE">HIVE</span>
+      <div class="jsteps"><figure class="jst"><img src="assets/img/projects/journey/mahasil-1.webp" width="900" height="900" loading="lazy" alt="Mahasil booth 3D design"><figcaption><b>01</b><span data-ar="التصميم ثلاثي الأبعاد" data-en="3D design">التصميم ثلاثي الأبعاد</span></figcaption></figure><figure class="jst"><img src="assets/img/projects/journey/mahasil-2.webp" width="900" height="900" loading="lazy" alt="Building the Mahasil booth with the crew"><figcaption><b>02</b><span data-ar="التركيب مع الفريق" data-en="Build with the crew">التركيب مع الفريق</span></figcaption></figure><figure class="jst"><img src="assets/img/projects/journey/mahasil-3.webp" width="900" height="900" loading="lazy" alt="Mahasil booth complete"><figcaption><b>03</b><span data-ar="الجناح جاهز" data-en="Booth ready">الجناح جاهز</span></figcaption></figure></div>
+    </article>
   </div>
 </div></section>
 
@@ -564,12 +569,17 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
   <div class="vids">
     <div class="vcard ring rv" data-src="assets/work-video.mp4">
       <img class="poster" src="assets/img/poster-work.webp" width="540" height="960" loading="lazy" alt="Supervising on site"><div class="shade"></div>
-      <button class="play" type="button"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><b data-ar="فيديو الإشراف والتنفيذ" data-en="Supervision &amp; delivery video">فيديو الإشراف والتنفيذ</b><small>2:16</small></button>
+      <button class="play" type="button"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><b data-ar="فيديو الإشراف والتنفيذ" data-en="Supervision &amp; delivery video">فيديو الإشراف والتنفيذ</b><small>1:44</small></button>
     </div>
     <div class="vcard ring rv" data-src="assets/photos-video.mp4">
       <img class="poster" src="assets/img/poster-photos.webp" width="720" height="1280" loading="lazy" alt="Work showcase"><div class="shade"></div>
       <button class="play" type="button"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><b data-ar="معرض الأعمال بالفيديو" data-en="Work showcase video">معرض الأعمال بالفيديو</b><small>3:18</small></button>
     </div>
+  </div>
+  <div class="evclips">
+    <figure class="ev evv rv"><video style="aspect-ratio:480/854" muted loop playsinline preload="none" poster="assets/img/events/site-build-poster.webp" data-src="assets/video/events/site-build.mp4" width="480" height="854" aria-label="Jameel on a Benchmark build site"></video></figure>
+    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/bookfair-team-poster.webp" data-src="assets/video/events/bookfair-team.mp4" width="720" height="1280" aria-label="The team celebrating the close of the Riyadh International Book Fair"></video></figure>
+    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/cassette-90s-print-poster.webp" data-src="assets/video/events/cassette-90s-print.mp4" width="720" height="1280" aria-label="Laying out prints for the 90s cassette event"></video></figure>
   </div>
 </div></section>
 
@@ -585,7 +595,6 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
   <div class="evm">
     <figure class="ev ph rv"><img src="assets/img/events/jeddah-superdome-solo.webp" width="750" height="1000" loading="lazy" alt="Jameel at Events in Jeddah, Jeddah Superdome"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/ramadan-concert-team.webp" width="1600" height="1067" loading="lazy" alt="Jameel with the Benchmark team at the Mohamed Ramadan concert, Jeddah Superdome"></figure>
-    <figure class="ev evv rv"><video style="aspect-ratio:480/854" muted loop playsinline preload="none" poster="assets/img/events/site-build-poster.webp" data-src="assets/video/events/site-build.mp4" width="480" height="854" aria-label="Jameel on a Benchmark build site"></video></figure>
     <figure class="ev ph rv"><img src="assets/img/events/night-shoot-crane.webp" width="619" height="1100" loading="lazy" alt="Jameel with colleagues under a camera crane at a night event"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/bookfair-hanging-books.webp" width="900" height="1600" loading="lazy" alt="Hanging books aisle at the Riyadh International Book Fair"></figure>
     <figure class="ev ph rv"><img src="assets/img/projects/benchmark-festivals/d13.webp" width="787" height="1400" loading="lazy" alt="Jameel at the Theatrical Amateur Clubs Festival 2024"></figure>
@@ -593,9 +602,7 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
     <figure class="ev ph rv"><img src="assets/img/events/night-courtyard-team.webp" width="619" height="1100" loading="lazy" alt="Jameel with the team in a lit courtyard"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/cassette-90s-night.webp" width="618" height="1100" loading="lazy" alt="Giant 90s cassette installation at night"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/night-event-selfie.webp" width="619" height="1100" loading="lazy" alt="Jameel with a colleague at a night event"></figure>
-    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/bookfair-team-poster.webp" data-src="assets/video/events/bookfair-team.mp4" width="720" height="1280" aria-label="The team celebrating the close of the Riyadh International Book Fair"></video></figure>
     <figure class="ev ph rv"><img src="assets/img/events/neon-heart.webp" width="825" height="1100" loading="lazy" alt="Neon heart activation at night"></figure>
-    <figure class="ev evv rv"><video style="aspect-ratio:720/1280" muted loop playsinline preload="none" poster="assets/img/events/cassette-90s-print-poster.webp" data-src="assets/video/events/cassette-90s-print.mp4" width="720" height="1280" aria-label="Laying out prints for the 90s cassette event"></video></figure>
     <figure class="ev ph rv"><img src="assets/img/events/jerash-shipment.webp" width="619" height="1100" loading="lazy" alt="Loading artisan shipments for the Jerash Festival"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/jeddah-superdome.webp" width="1600" height="1067" loading="lazy" alt="Jameel with a Benchmark colleague at Jeddah Superdome"></figure>
     <figure class="ev ph rv"><img src="assets/img/events/ssup-activation.webp" width="825" height="1100" loading="lazy" alt="ssup balloon and mirror activation"></figure>
@@ -631,7 +638,7 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
           <p data-ar="تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق." data-en="Execution and installation of all event requirements across three zones.">تنفيذ وتركيب جميع متطلبات الفعالية في ثلاث مناطق.</p>
         </div>
         <div class="pjlogos"><span class="plg nd"><img src="assets/img/brands/national-day-96.webp" style="--h:22px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></span></div>
-        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/national-day-96/stage.webp" width="1400" height="788" loading="lazy" alt="National Day stage at Al-Deira at night"><figcaption><span data-ar="مسرح اليوم الوطني في الديرة جاهز ليلاً" data-en="National Day stage at Al-Deira, ready at night">مسرح اليوم الوطني في الديرة جاهز ليلاً</span></figcaption></figure><figure><img src="assets/img/projects/national-day-96/rcrc-wall.webp" width="1000" height="750" loading="lazy" alt="National Day heritage exhibition wall"></figure><figure><img src="assets/img/projects/national-day-96/rcrc-desk.webp" width="1000" height="750" loading="lazy" alt="National Day registration desks"></figure><figure><img src="assets/img/projects/national-day-96/projection.webp" width="1000" height="1333" loading="lazy" alt="National Day projection on a landmark tower"></figure></div>
+        <div class="pjmedia"><figure class="hero"><img src="assets/img/projects/national-day-96/stage.webp" width="1400" height="788" loading="lazy" alt="National Day stage at Al-Deira at night"><figcaption><span data-ar="مسرح اليوم الوطني في الديرة جاهز ليلاً" data-en="National Day stage at Al-Deira, ready at night">مسرح اليوم الوطني في الديرة جاهز ليلاً</span></figcaption></figure><figure><img src="assets/img/projects/national-day-96/stage-night-hive.webp" width="1000" height="563" loading="lazy" alt="HIVE truss stage at Al-Deira for National Day"></figure><figure><img src="assets/img/projects/national-day-96/stage-night-green.webp" width="1000" height="563" loading="lazy" alt="Al-Deira National Day stage lit green at night"></figure><figure><img src="assets/img/projects/national-day-96/crew-counter.webp" width="562" height="1000" loading="lazy" alt="HIVE crew finishing a National Day counter at Al-Deira"></figure><figure><img src="assets/img/projects/national-day-96/rcrc-wall.webp" width="1000" height="750" loading="lazy" alt="National Day heritage exhibition wall"></figure><figure><img src="assets/img/projects/national-day-96/rcrc-desk.webp" width="1000" height="750" loading="lazy" alt="National Day registration desks"></figure><figure><img src="assets/img/projects/national-day-96/projection.webp" width="1000" height="1333" loading="lazy" alt="National Day projection on a landmark tower"></figure></div>
       </div>
     </article>
     <article class="pj glass rv" data-project="riyadh-air">
