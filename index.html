@@ -371,6 +371,26 @@ details.more:not([open])>summary .c{display:none}
 .bfrow figure:hover img{transform:scale(1.07)}
 .bfrow figcaption{display:none}
 
+/* AI work cards */
+.aiw{display:grid;gap:14px;margin-top:16px}
+.aiwc{padding:20px;border-radius:22px;min-width:0}
+.aiwc.bf{margin-top:0}
+.aiwc h3{font-size:19px;font-weight:700;line-height:1.5}
+.aiwc p{font-size:14.5px;line-height:1.8;color:var(--mut);margin:6px 0 10px;max-width:72ch}
+.aiwh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dev{font-size:12px;padding:4px 10px;border-radius:999px;color:#ffe3a3;background:rgba(255,159,46,.1);border:1px solid rgba(255,159,46,.35)}
+.zkrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 8px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.zkrow figure{flex:0 0 auto;width:62%;max-width:250px;aspect-ratio:4/5;margin:0;border-radius:16px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in;box-shadow:0 0 0 1px var(--line2);background:#111}
+.zkrow img,.rnrow img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.zkrow figure:hover img,.rnrow figure:hover img{transform:scale(1.05)}
+.zkrow::-webkit-scrollbar{height:4px}.zkrow::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+.rnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rnrow figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:#111}
+.aili{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:8px}
+.aili li{font-size:14.5px;color:var(--mut);padding-inline-start:18px;position:relative;line-height:1.7}
+.aili li:before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+@media(min-width:900px){.aiw{grid-template-columns:1fr 1fr}.aiwc.wide{grid-column:1/-1}.zkrow figure{width:23%;max-width:none}}
+
 /* contact */
 .cta{margin:30px 0 30px;padding:34px 20px;border-radius:28px;text-align:center;overflow:hidden;position:relative;isolation:isolate}
 .cta .spin{position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from var(--ang),transparent,rgba(255,190,70,.16),transparent 40%);animation:spin 14s linear infinite}
@@ -797,7 +817,7 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
       <div class="aitags"><span>Claude</span><span>Figma</span><span>Canva</span><span>Higgsfield</span></div></article>
     <article class="ai glass lift rv"><span class="num">02</span>
       <h3 data-ar="أدوات بنيتها للعمل" data-en="Tools I built for the job">أدوات بنيتها للعمل</h3>
-      <p data-ar="برنامج BoothForge AI لتصميم الأجنحة (قيد التطوير)، ومولّد جداول كميات BOQ معتمد داخلياً في HIVE، ونظام تقارير ميدانية بالعربي مع Excel وGoogle Sheets، وربط مصمم الأجنحة مع AutoCAD عبر Python." data-en="BoothForge AI booth design program (in development), a BOQ generator approved internally at HIVE, an Arabic field reporting system with Excel and Google Sheets, and a Booth Designer to AutoCAD link built in Python.">برنامج BoothForge AI لتصميم الأجنحة (قيد التطوير)، ومولّد جداول كميات BOQ معتمد داخلياً في HIVE، ونظام تقارير ميدانية بالعربي مع Excel وGoogle Sheets، وربط مصمم الأجنحة مع AutoCAD عبر Python.</p>
+      <p data-ar="أبني أدواتي وتطبيقاتي بنفسي بمساعدة الذكاء الاصطناعي، من برنامج لتصميم الأجنحة إلى تطبيقات للعملاء وأدوات تشغيل للفريق. أمثلة منها في «أعمالي بالذكاء الاصطناعي»." data-en="I build my own tools and apps with AI, from booth design software to client apps and team operations tools. Examples are in My AI work.">أبني أدواتي وتطبيقاتي بنفسي بمساعدة الذكاء الاصطناعي، من برنامج لتصميم الأجنحة إلى تطبيقات للعملاء وأدوات تشغيل للفريق. أمثلة منها في «أعمالي بالذكاء الاصطناعي».</p>
       <div class="aitags"><span>Claude Code</span><span>Python</span><span>AutoCAD</span><span>Apps Script</span></div></article>
     <article class="ai glass lift rv"><span class="num">03</span>
       <h3 data-ar="عروض ومستندات احترافية" data-en="Proposals &amp; documents">عروض ومستندات احترافية</h3>
@@ -833,16 +853,40 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
 </div></section>
 
 <section id="ai"><div class="wrap">
-  <div class="bf glass rv">
-    <span class="kick">AI Tool</span>
-    <h2 class="sec" data-ar="BoothForge AI، أداة أطوّرها لتسريع التصميم والكميات" data-en="BoothForge AI, a tool I am building to speed up design and quantities">BoothForge AI، أداة أطوّرها لتسريع التصميم والكميات</h2>
-    <p class="sub" data-ar="من أبعاد الجناح ومتطلباته إلى خيارات تصميم واقعية، ثم نموذج واحد تُشتق منه المخططات وجدول الكميات." data-en="From booth size and requirements to realistic design options, then one model that produces the drawings and the bill of quantities.">من أبعاد الجناح ومتطلباته إلى خيارات تصميم واقعية، ثم نموذج واحد تُشتق منه المخططات وجدول الكميات.</p>
+  <div class="rv"><span class="kick">AI Work</span>
+  <h2 class="sec" data-ar="أعمالي بالذكاء الاصطناعي" data-en="My AI work">أعمالي بالذكاء الاصطناعي</h2>
+  <p class="sub" data-ar="أدوات وتطبيقات أبنيها بنفسي، وتصاميم أولّدها للعروض قبل التنفيذ." data-en="Tools and apps I build myself, and concepts I generate for proposals before build.">أدوات وتطبيقات أبنيها بنفسي، وتصاميم أولّدها للعروض قبل التنفيذ.</p></div>
+  <div class="aiw">
+  <article class="aiwc wide glass rv">
+    <div class="aiwh"><h3 data-ar="زيّك: استوديو تصميم ملابس الفرق" data-en="Zayyak: team apparel design studio">زيّك: استوديو تصميم ملابس الفرق</h3><span class="dev" data-ar="قيد التطوير" data-en="In development">قيد التطوير</span></div>
+    <p data-ar="تطبيق ويب أبنيه الآن مع Codex: تختار القطعة، تضع تصميمك أمام وخلف بالمقاس الدقيق، تعاينه 2D و3D وواقعي، يفحص ملف الطباعة DTF، وتطلب عرض سعر داخل السعودية." data-en="A web app I am building now with Codex: pick a piece, place designs front and back to exact size, preview in 2D, 3D and realistic modes, check the DTF print file, and request a quote inside Saudi Arabia.">تطبيق ويب أبنيه الآن مع Codex: تختار القطعة، تضع تصميمك أمام وخلف بالمقاس الدقيق، تعاينه 2D و3D وواقعي، يفحص ملف الطباعة DTF، وتطلب عرض سعر داخل السعودية.</p>
+    <div class="aitags"><span>Codex</span><span>3D preview</span><span>AI mockups</span><span>AR / EN</span></div>
+    <div class="zkrow"><figure><img src="assets/img/ai/zayyak-home.webp" width="720" height="900" loading="lazy" alt="Zayyak app home screen"></figure><figure><img src="assets/img/ai/zayyak-mockups.webp" width="720" height="900" loading="lazy" alt="Zayyak AI lifestyle mockups"></figure><figure><img src="assets/img/ai/zayyak-editor.webp" width="720" height="900" loading="lazy" alt="Zayyak design editor"></figure><figure><img src="assets/img/ai/zayyak-print.webp" width="720" height="900" loading="lazy" alt="Zayyak 3D preview and DTF print check"></figure></div>
+  </article>
+  <article class="aiwc wide bf glass rv">
+    <div class="aiwh"><h3 data-ar="BoothForge AI: تصميم الأجنحة والكميات" data-en="BoothForge AI: booth design and quantities">BoothForge AI: تصميم الأجنحة والكميات</h3><span class="dev" data-ar="قيد التطوير" data-en="In development">قيد التطوير</span></div>
+    <p data-ar="من أبعاد الجناح ومتطلباته إلى خيارات تصميم واقعية، ثم نموذج واحد تُشتق منه المخططات وجدول الكميات." data-en="From booth size and requirements to realistic design options, then one model that produces the drawings and the bill of quantities.">من أبعاد الجناح ومتطلباته إلى خيارات تصميم واقعية، ثم نموذج واحد تُشتق منه المخططات وجدول الكميات.</p>
     <div class="note"><span>✦</span><span data-ar="الصور هنا مولّدة بالبرنامج، وليست مشاريع منفّذة" data-en="These images are generated by the tool, not delivered projects">الصور هنا مولّدة بالبرنامج، وليست مشاريع منفّذة</span></div>
     <div class="bfrow">
       <figure><img src="assets/img/bf-hex-canopy.webp" width="1280" height="852" loading="lazy" alt="BoothForge concept, hex canopy"><figcaption>BoothForge concept</figcaption></figure>
       <figure><img src="assets/img/bf-studio.webp" width="1080" height="585" loading="lazy" alt="BoothForge design studio"><figcaption>BoothForge studio</figcaption></figure>
       <figure><img src="assets/img/bf-central-tower.webp" width="1280" height="852" loading="lazy" alt="BoothForge concept, central tower"><figcaption>BoothForge concept</figcaption></figure>
     </div>
+  </article>
+  <article class="aiwc glass rv">
+    <h3 data-ar="تصاميم بصرية للعروض" data-en="Visual concepts for proposals">تصاميم بصرية للعروض</h3>
+    <p data-ar="مداخل ومجسمات فنية للفعاليات، أولّدها بالذكاء الاصطناعي ليشوف العميل الفكرة قبل التنفيذ." data-en="Event gates and art installations I generate with AI so clients can see the idea before build.">مداخل ومجسمات فنية للفعاليات، أولّدها بالذكاء الاصطناعي ليشوف العميل الفكرة قبل التنفيذ.</p>
+    <div class="rnrow"><figure><img src="assets/img/ai/render-gate.webp" width="1280" height="715" loading="lazy" alt="AI concept, event entrance gate"></figure><figure><img src="assets/img/ai/render-sculpture.webp" width="1100" height="921" loading="lazy" alt="AI concept, lobby sculpture"></figure></div>
+  </article>
+  <article class="aiwc glass rv">
+    <h3 data-ar="أدوات تشغيل داخل HIVE" data-en="Operations tools at HIVE">أدوات تشغيل داخل HIVE</h3>
+    <ul class="aili">
+      <li data-ar="مولّد جداول كميات BOQ، معتمد داخلياً" data-en="BOQ generator, approved internally">مولّد جداول كميات BOQ، معتمد داخلياً</li>
+      <li data-ar="نظام تقارير ميدانية بالعربي مع Excel وGoogle Sheets" data-en="Arabic field reporting system with Excel and Google Sheets">نظام تقارير ميدانية بالعربي مع Excel وGoogle Sheets</li>
+      <li data-ar="ربط مصمم الأجنحة مع AutoCAD عبر Python" data-en="Booth Designer to AutoCAD link built in Python">ربط مصمم الأجنحة مع AutoCAD عبر Python</li>
+    </ul>
+    <div class="aitags"><span>Claude Code</span><span>Python</span><span>Apps Script</span></div>
+  </article>
   </div>
 </div></section>
 
@@ -1002,7 +1046,7 @@ document.addEventListener('play',function(e){var t=e.target;if(t.tagName!=='VIDE
   function bind(sel){bindList([].slice.call(document.querySelectorAll(sel)))}
   function bindList(g){g.forEach(function(f){f.tabIndex=0;f.setAttribute('role','button');
     f.addEventListener('click',function(){open(f,g)});f.addEventListener('keydown',function(e){if(e.key==='Enter'){open(f,g)}});});}
-  bind('#work .gi');bind('#events .ev.ph');bind('.bfrow figure');bind('.strow figure');[].forEach.call(document.querySelectorAll('.jsteps'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});[].forEach.call(document.querySelectorAll('.pjmedia'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});
+  bind('#work .gi');bind('#events .ev.ph');bind('.bfrow figure');bind('.zkrow figure');bind('.rnrow figure');bind('.strow figure');[].forEach.call(document.querySelectorAll('.jsteps'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});[].forEach.call(document.querySelectorAll('.pjmedia'),function(m){bindList([].slice.call(m.querySelectorAll('figure')))});
   lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=function(e){e.stopPropagation();show(i-1)};lb.querySelector('.n').onclick=function(e){e.stopPropagation();show(i+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
