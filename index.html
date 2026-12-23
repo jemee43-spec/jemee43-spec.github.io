@@ -190,7 +190,7 @@ h1{font-size:clamp(32px,7.4vw,62px);line-height:1.15;font-weight:700}
 .marq.on{-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq.on .mtrack{flex-wrap:nowrap;width:max-content;justify-content:flex-start;animation:marq var(--dur,38s) linear infinite}
 .marq.on.rev .mtrack{animation-direction:reverse}
-.marq.on:hover .mtrack{animation-play-state:paused}
+.marq.on:hover .mtrack{animation-play-state:paused}.marq.on.hold .mtrack{animation-play-state:paused}.lgroup .marq+.marq{margin-top:4px}
 @keyframes marq{to{transform:translateX(calc(-50% - 5px))}}
 .lt{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;min-width:96px;padding:8px 16px;border-radius:14px;overflow:hidden;
   background:linear-gradient(160deg,#ffffff 0%,#fbf7ee 60%,#f1e8d3 100%);
@@ -466,24 +466,20 @@ footer{padding:26px 0 110px;text-align:center;color:var(--dim);font-size:13px;bo
   </div>
   <div class="lgroup">
    <h3 data-ar="جهات ومشاريع نفّذت لها أعمالاً" data-en="Clients and projects I delivered for">جهات ومشاريع نفّذت لها أعمالاً</h3>
-   <div class="marq rev" style="--dur:44s"><div class="mtrack">
+   <div class="marq" style="--dur:30s"><div class="mtrack">
     <div class="lt"><img src="assets/img/brands/saudi-cup.webp" style="--h:44px" width="283" height="240" alt="Saudi Cup" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/riyadh-air.webp" style="--h:32px" width="523" height="180" alt="Riyadh Air" loading="lazy"></div>
     <div class="lt nd"><img src="assets/img/brands/national-day-96.webp" style="--h:40px" width="545" height="120" alt="Saudi National Day 96" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/founding-day.webp" style="--h:32px" width="593" height="180" alt="Saudi Founding Day" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/qiddiya.webp" style="--h:44px" width="126" height="160" alt="Qiddiya" loading="lazy"></div>
+   </div></div>
+   <div class="marq rev" style="--dur:34s"><div class="mtrack">
     <div class="lt"><img src="assets/img/brands/hajj-umrah.webp" style="--h:34px" width="531" height="180" alt="Ministry of Hajj and Umrah" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/kingdom-arena.webp" style="--h:44px" width="116" height="160" alt="Kingdom Arena" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/insurance-authority.webp" style="--h:32px" width="257" height="112" alt="Insurance Authority" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/tanfeethi.webp" style="--h:40px" width="224" height="161" alt="Altanfeethi" loading="lazy"></div>
     <div class="lt"><img src="assets/img/brands/book-fair.webp" style="--h:30px" width="610" height="180" alt="Riyadh International Book Fair" loading="lazy"></div>
    </div></div>
-   <div class="alsochips">
-    <span data-ar="مهرجان الوليمة" data-en="Al-Waleemah Festival">مهرجان الوليمة</span>
-    <span data-ar="معرض الرياض للأفلام" data-en="Riyadh Film Exhibition">معرض الرياض للأفلام</span>
-    <span data-ar="مهرجان أندية مسرح الهواة" data-en="Amateur Theatre Clubs Festival">مهرجان أندية مسرح الهواة</span>
-    <span data-ar="مشاريع قطاع المطارات" data-en="Airport-sector projects">مشاريع قطاع المطارات</span>
-   </div>
   </div>
  </div>
 </div></header>
@@ -883,7 +879,7 @@ var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 
 
 /* logo strips: fill to width, duplicate, animate unless reduced motion */
-(function(){if(reduce)return;[].forEach.call(document.querySelectorAll('.marq'),function(m){var t=m.querySelector('.mtrack');m.classList.add('on');
+(function(){if(reduce)return;[].forEach.call(document.querySelectorAll('.marq'),function(m){var t=m.querySelector('.mtrack');m.classList.add('on');m.addEventListener('touchstart',function(){m.classList.add('hold')},{passive:true});['touchend','touchcancel'].forEach(function(e){m.addEventListener(e,function(){setTimeout(function(){m.classList.remove('hold')},1200)},{passive:true})});
   var base=[].slice.call(t.children);function cl(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');var im=d.querySelector('img');if(im)im.alt='';t.appendChild(d);}
   var w=t.scrollWidth||1,k=Math.max(0,Math.ceil((Math.max(m.clientWidth,1600))/w)-1);for(var i=0;i<k;i++)base.forEach(cl);
   [].slice.call(t.children).forEach(cl);});})();
